@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -143,6 +144,51 @@ def read_urls(text: str) -> list[str]:
 def normalize_url(url: str) -> str:
     """Make URLs comparable that differ only in tracking or a trailing slash."""
     return strip_tracking(url).rstrip("/")
+
+
+def is_saved_line(line: str, saved_urls: set[str]) -> bool:
+    """Tell whether the line has URLs and all of them are in saved_urls."""
+    line_urls = read_urls(line)
+    if not line_urls:
+        return False
+    normalized_urls: set[str] = set()
+    for url in line_urls:
+        normalized_urls.add(normalize_url(url))
+    return normalized_urls <= saved_urls
+
+
+def remove_saved_lines(text: str, saved_urls: set[str]) -> str:
+    """Return the text without the lines whose URLs are all in saved_urls."""
+    kept_lines: list[str] = []
+    for line in text.splitlines(keepends=True):
+        if is_saved_line(line, saved_urls):
+            continue
+        kept_lines.append(line)
+    return "".join(kept_lines)
+
+
+def clear_saved(path: Path, saved_urls: set[str]) -> None:
+    """Remove the lines whose URLs are all in saved_urls from the file.
+
+    Read the file again, because Syncthing can add lines during the run.
+    Write a temporary file and rename it, so no reader sees half a file.
+    """
+    text = path.read_text(encoding="utf-8")
+    kept_text = remove_saved_lines(text, saved_urls)
+    if kept_text == text:
+        return
+    with tempfile.NamedTemporaryFile(
+        "w",
+        encoding="utf-8",
+        dir=path.parent,
+        prefix=f".{path.name}.",
+        suffix=".tmp",
+        delete=False,
+    ) as temporary_file:
+        temporary_file.write(kept_text)
+    temporary_path = Path(temporary_file.name)
+    shutil.copymode(path, temporary_path)
+    temporary_path.replace(path)
 
 
 def check_zotero_running() -> None:
@@ -378,6 +424,11 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
         help="open the browser to log in to websites, then exit without saving",
     )
+    parser.add_argument(
+        "--clear",
+        action="store_true",
+        help="remove the lines whose URLs are now in Zotero from the file",
+    )
     arguments = parser.parse_args()
     if arguments.org_file is None and not arguments.login:
         parser.error("org_file is required unless --login is given")
@@ -394,6 +445,17 @@ def prepare_extensions(*, update: bool) -> list[Path]:
             install_extension(extension_id, directory)
         extension_directories.append(directory)
     return extension_directories
+
+
+def save_new_urls(new_urls: list[str], *, update_extensions: bool) -> list[str]:
+    """Save the URLs that are not in Zotero yet. Return the URLs that failed."""
+    if not new_urls:
+        print("Nothing to save.")
+        return []
+    extension_directories = prepare_extensions(update=update_extensions)
+    failed = save_all(new_urls, extension_directories)
+    print(f"Saved {len(new_urls) - len(failed)} of {len(new_urls)} URLs.")
+    return failed
 
 
 def main() -> int:
@@ -419,13 +481,14 @@ def main() -> int:
             print(f"Already in Zotero: {url}")
             continue
         new_urls.append(url)
-    if not new_urls:
-        print("Nothing to save.")
-        return 0
+    failed = save_new_urls(new_urls, update_extensions=arguments.update_extensions)
+    if arguments.clear:
+        saved_urls = set(known_urls)
+        for url in new_urls:
+            if url not in failed:
+                saved_urls.add(normalize_url(url))
+        clear_saved(arguments.org_file, saved_urls)
 
-    extension_directories = prepare_extensions(update=arguments.update_extensions)
-    failed = save_all(new_urls, extension_directories)
-    print(f"Saved {len(new_urls) - len(failed)} of {len(new_urls)} URLs.")
     for url in failed:
         print(f"Failed: {url}", file=sys.stderr)
     if failed:

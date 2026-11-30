@@ -1,7 +1,10 @@
+from pathlib import Path
 from typing import Any
 
+from org_to_zotero import clear_saved
 from org_to_zotero import merge_preferences
 from org_to_zotero import read_urls
+from org_to_zotero import remove_saved_lines
 from org_to_zotero import strip_tracking
 
 
@@ -105,3 +108,35 @@ def test_merge_preferences_does_not_share_nested_dicts() -> None:
     merge_preferences(current, wanted)
     current["translate"]["enabled"] = True
     assert wanted == {"translate": {"enabled": False}}
+
+
+def test_remove_saved_lines_drops_saved_and_keeps_failed() -> None:
+    text = "https://a.example/1\nhttps://a.example/2\n"
+    assert remove_saved_lines(text, {"https://a.example/1"}) == "https://a.example/2\n"
+
+
+def test_remove_saved_lines_compares_normalized_urls() -> None:
+    text = "https://a.example/1/?utm_source=x\n"
+    assert remove_saved_lines(text, {"https://a.example/1"}) == ""
+
+
+def test_remove_saved_lines_keeps_line_with_one_unsaved_url() -> None:
+    text = "[[https://a.example/1][one]] and https://a.example/2\n"
+    assert remove_saved_lines(text, {"https://a.example/1"}) == text
+
+
+def test_remove_saved_lines_keeps_lines_without_urls() -> None:
+    text = "* Links\nhttps://a.example/1\n"
+    assert remove_saved_lines(text, {"https://a.example/1"}) == "* Links\n"
+
+
+def test_clear_saved_rewrites_file_and_keeps_mode(tmp_path: Path) -> None:
+    links_file = tmp_path / "links.txt"
+    links_text = "https://a.example/1\nhttps://a.example/2\n"
+    links_file.write_text(links_text, encoding="utf-8")
+    links_file_mode = 0o644
+    links_file.chmod(links_file_mode)
+    clear_saved(links_file, {"https://a.example/1"})
+    assert links_file.read_text(encoding="utf-8") == "https://a.example/2\n"
+    assert links_file.stat().st_mode & 0o777 == links_file_mode
+    assert list(tmp_path.iterdir()) == [links_file]

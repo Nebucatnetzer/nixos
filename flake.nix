@@ -51,6 +51,7 @@
           home-module = "headless";
         };
       };
+      azPkgs = import ./pkgs { inherit pkgs unstable-pkgs; };
       hostConfigs = nixpkgs.lib.attrsets.mapAttrs (
         hostname:
         {
@@ -122,10 +123,12 @@
           ];
         };
       };
+      # Package sets, not derivations, so they cannot live in packages.
+      legacyPackages."x86_64-linux" = {
+        inherit azPkgs pkgs unstable-pkgs;
+      };
       packages."x86_64-linux" = {
-        inherit pkgs unstable-pkgs;
-        azPkgs = import ./pkgs { inherit pkgs unstable-pkgs; };
-        az-emacs = (import ./pkgs { inherit pkgs unstable-pkgs; }).az-emacs;
+        inherit (azPkgs) az-emacs;
         # Builds the toplevel of every host, for example to test an update.
         all-hosts = pkgs.linkFarm "all-hosts" (
           nixpkgs.lib.mapAttrs (hostname: host: host.config.system.build.toplevel) hostConfigs

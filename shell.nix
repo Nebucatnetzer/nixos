@@ -10,6 +10,7 @@
   shfmt,
   statix,
   python3,
+  pythonTools,
   mkShellNoCC,
   unstable-pkgs,
   vim,
@@ -37,16 +38,7 @@ mkShellNoCC {
         shfmt # formatting bash scripts
         statix
         wireguard-tools
-        (python3.withPackages (p: [
-          p.python-lsp-server
-          p.python-lsp-ruff
-          p.black
-          p.docformatter
-          p.isort
-          p.mypy
-          p.ruff
-          p.pylint
-        ]))
+        (python3.withPackages pythonTools)
         vim
       ];
       pathsToLink = [

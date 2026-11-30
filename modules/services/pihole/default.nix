@@ -93,6 +93,7 @@ in
         "address=/pihole.vpn.zweili.org/${config.az-hosts.gwyn.wgIp}"
         "address=/librenms.vpn.zweili.org/${config.az-hosts.gwyn.wgIp}"
         "address=/rss-bridge.vpn.zweili.org/${config.az-hosts.gwyn.wgIp}"
+        "address=/links.vpn.zweili.org/${config.az-hosts.gwyn.wgIp}"
       ];
       # We already use timesynd
       ntp = {

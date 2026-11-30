@@ -52,6 +52,7 @@ rec {
   };
   dptfxtract = pkgs.callPackage ./dptfxtract { };
   jdownloader = pkgs.callPackage ./jdownloader { inherit mediaPaths; };
+  link-inbox = pkgs.callPackage ./link-inbox { };
   minimoon-sync-server = pkgs.callPackage ./minimoon-sync-server { };
   org-to-zotero = pkgs.callPackage ./org-to-zotero { };
   qudedup-extract-tool = pkgs.callPackage ./qudedup-extract-tool { };

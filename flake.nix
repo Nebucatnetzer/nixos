@@ -76,6 +76,18 @@
         };
         overlays = import ./pkgs/overlays;
       };
+      # Python tools for every dev shell. A function of the package set, so the tools
+      # use the same interpreter as the libraries of the shell and can import them.
+      pythonTools = python: [
+        python.black
+        python.docformatter
+        python.isort
+        python.mypy
+        python.pylint
+        python.python-lsp-ruff
+        python.python-lsp-server
+        python.ruff
+      ];
       unstable-pkgs = import nixpkgs-unstable {
         system = "x86_64-linux";
         config.allowUnfree = true;
@@ -92,7 +104,24 @@
     in
     {
       nixosConfigurations = hostConfigs;
-      devShells."x86_64-linux".default = pkgs.callPackage ./shell.nix { inherit pkgs unstable-pkgs; };
+      devShells."x86_64-linux" = {
+        default = pkgs.callPackage ./shell.nix { inherit pkgs pythonTools unstable-pkgs; };
+        # Tests and type checks for the FastAPI services in pkgs/, for example link-inbox.
+        fastapi = pkgs.mkShellNoCC {
+          packages = [
+            (pkgs.python3.withPackages (
+              python:
+              pythonTools python
+              ++ [
+                python.fastapi
+                python.httpx
+                python.pytest
+                python.uvicorn
+              ]
+            ))
+          ];
+        };
+      };
       packages."x86_64-linux" = {
         inherit pkgs unstable-pkgs;
         azPkgs = import ./pkgs { inherit pkgs unstable-pkgs; };

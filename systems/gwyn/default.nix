@@ -35,6 +35,7 @@ let
 
   hddBtrfsOptions = import "${inputs.self}/modules/hardware/btrfs/hdd_options.nix";
   librenmsCertificateModule = import "${inputs.self}/modules/services/librenms-certificate";
+  linkInboxModule = import "${inputs.self}/modules/services/link-inbox";
   nixBuilderModule = import "${inputs.self}/modules/services/nix-remote-builder";
   resticClientModule = import "${inputs.self}/modules/services/restic-client";
   rssBridgeDomain = "rss-bridge.vpn.zweili.org";
@@ -89,6 +90,7 @@ in
       offloadByDefault = true;
     })
     (gitServerModule { repoRoot = gitRepoRoot; })
+    (linkInboxModule { domain = "links.vpn.zweili.org"; })
     (flakeUpdaterModule { repoRoot = gitRepoRoot; })
     (librenmsCertificateModule { inherit domains; })
     (resticClientModule {

@@ -184,6 +184,12 @@ in
     publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
   };
 
+  # pfSense forwards WAN:22 to 2222, so the initrd sshd on 22 is not reachable from the internet.
+  services.openssh.ports = [
+    22
+    2222
+  ];
+
   # Must stay last in sshd_config. A Match list needs the leading * to match anything.
   services.openssh.extraConfig = lib.mkAfter ''
     Match Address *,!10.7.89.0/24,!10.70.89.0/24,!127.0.0.0/8

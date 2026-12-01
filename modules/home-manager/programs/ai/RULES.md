@@ -138,8 +138,9 @@ renders them that way.
 - No em-dashes, en-dashes, or hyphens used as separator punctuation, in chat, code
   comments, commit messages, or docs. Restructure with commas/semicolons/parentheses
   instead. Keep hyphens that are part of a real compound term (`cloud-init`, `user-data`).
-- Never indent code snippets (e.g. with four spaces) in chat; provide them flush left to
-  ensure they are copy-paste ready.
+- Commands you hand me to run must survive copy and paste. Keep every line under 80
+  characters, so the terminal never soft-wraps it. A soft wrap can turn into a real line
+  break when I copy it, and that splits the command.
 
 ## Timezone
 

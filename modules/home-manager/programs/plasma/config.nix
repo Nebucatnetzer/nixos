@@ -5,7 +5,6 @@
       ActivityManager.switch-to-activity-dda4c86c-3266-44d1-8db0-25a5192452e1 = [ ];
       "KDE Keyboard Layout Switcher"."Switch to Last-Used Keyboard Layout" = "Meta+Alt+L";
       "KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = "Meta+Alt+K";
-      kaccess."Toggle Screen Reader On and Off" = [ ];
       kmix.decrease_microphone_volume = "Microphone Volume Down";
       kmix.decrease_volume = "Volume Down";
       kmix.decrease_volume_small = "Shift+Volume Down";
@@ -17,10 +16,11 @@
         "Meta+Volume Mute"
       ];
       kmix.mute = "Volume Mute";
+      kmix.push_to_talk = [ ];
       ksmserver."Halt Without Confirmation" = [ ];
       ksmserver."Lock Session" = [
-        "Meta+L"
         "Screensaver"
+        "Meta+L"
       ];
       ksmserver."Log Out" = "Ctrl+Alt+Del";
       ksmserver."Log Out Without Confirmation" = [ ];
@@ -35,8 +35,8 @@
       kwin."Edit Tiles" = "Meta+T";
       kwin.Expose = "Ctrl+F9";
       kwin.ExposeAll = [
-        "Ctrl+F10"
         "Launch (C)"
+        "Ctrl+F10"
       ];
       kwin.ExposeClass = "Ctrl+F7";
       kwin.ExposeClassCurrentDesktop = [ ];
@@ -125,6 +125,7 @@
       kwin."Switch to Screen to the Left" = [ ];
       kwin."Switch to Screen to the Right" = [ ];
       kwin."Toggle Night Color" = [ ];
+      kwin."Toggle Show Compositing" = [ ];
       kwin."Toggle Window Raise/Lower" = [ ];
       kwin."Walk Through Windows" = "Alt+Tab";
       kwin."Walk Through Windows (Reverse)" = "Alt+Shift+Tab";
@@ -176,6 +177,7 @@
       kwin."Window Quick Tile Top Right" = [ ];
       kwin."Window Raise" = [ ];
       kwin."Window Resize" = [ ];
+      kwin."Window Restore" = "Meta+Backspace";
       kwin."Window Shade" = [ ];
       kwin."Window Shrink Horizontal" = [ ];
       kwin."Window Shrink Vertical" = [ ];
@@ -223,6 +225,34 @@
         "Meta+="
       ];
       kwin.view_zoom_out = "Meta+-";
+      "kwin/$InverseAction"."Cycle Overview" = "Cycle Overview Opposite";
+      "kwin/$InverseAction"."Decrease Opacity" = "Increase Opacity";
+      "kwin/$InverseAction"."Switch One Desktop Down" = "Switch One Desktop Up";
+      "kwin/$InverseAction"."Switch One Desktop to the Right" = "Switch One Desktop to the Left";
+      "kwin/$InverseAction"."Switch Window Down" = "Switch Window Up";
+      "kwin/$InverseAction"."Switch Window Left" = "Switch Window Right";
+      "kwin/$InverseAction"."Switch to Next Screen" = "Switch to Previous Screen";
+      "kwin/$InverseAction"."Switch to Previous Desktop" = "Switch to Next Desktop";
+      "kwin/$InverseAction"."Switch to Screen Below" = "Switch to Screen Above";
+      "kwin/$InverseAction"."Switch to Screen to the Right" = "Switch to Screen to the Left";
+      "kwin/$InverseAction"."Walk Through Windows" = "Walk Through Windows (Reverse)";
+      "kwin/$InverseAction"."Walk Through Windows Alternative (Reverse)" =
+        "Walk Through Windows Alternative";
+      "kwin/$InverseAction"."Walk Through Windows of Current Application" =
+        "Walk Through Windows of Current Application (Reverse)";
+      "kwin/$InverseAction"."Walk Through Windows of Current Application Alternative (Reverse)" =
+        "Walk Through Windows of Current Application Alternative";
+      "kwin/$InverseAction"."Window Lower" = "Window Raise";
+      "kwin/$InverseAction"."Window One Desktop Down" = "Window One Desktop Up";
+      "kwin/$InverseAction"."Window One Desktop to the Right" = "Window One Desktop to the Left";
+      "kwin/$InverseAction"."Window One Screen Up" = "Window One Screen Down";
+      "kwin/$InverseAction"."Window One Screen to the Right" = "Window One Screen to the Left";
+      "kwin/$InverseAction"."Window Pack Left" = "Window Pack Right";
+      "kwin/$InverseAction"."Window Pack Up" = "Window Pack Down";
+      "kwin/$InverseAction"."Window Shrink Horizontal" = "Window Grow Horizontal";
+      "kwin/$InverseAction"."Window Shrink Vertical" = "Window Grow Vertical";
+      "kwin/$InverseAction"."Window to Next Screen" = "Window to Previous Screen";
+      "kwin/$InverseAction"."Window to Previous Desktop" = "Window to Next Desktop";
       mediacontrol.mediavolumedown = [ ];
       mediacontrol.mediavolumeup = [ ];
       mediacontrol.nextmedia = "Media Next";
@@ -262,6 +292,8 @@
         "Meta"
         "Alt+F1"
       ];
+      plasmashell."activate next task manager entry" = "Meta+Ctrl+PgDown";
+      plasmashell."activate previous task manager entry" = "Meta+Ctrl+PgUp";
       plasmashell."activate task manager entry 1" = "Meta+1";
       plasmashell."activate task manager entry 10" = [ ];
       plasmashell."activate task manager entry 2" = "Meta+2";
@@ -272,6 +304,7 @@
       plasmashell."activate task manager entry 7" = "Meta+7";
       plasmashell."activate task manager entry 8" = "Meta+8";
       plasmashell."activate task manager entry 9" = "Meta+9";
+      plasmashell."clear history" = [ ];
       plasmashell.clear-history = [ ];
       plasmashell.clipboard_action = "Meta+Ctrl+X";
       plasmashell.cycle-panels = "Meta+Alt+P";
@@ -279,6 +312,8 @@
       plasmashell.cyclePrevAction = [ ];
       plasmashell.edit_clipboard = [ ];
       plasmashell."manage activities" = "Meta+Q";
+      plasmashell."move active task to left" = "Meta+Ctrl+Shift+PgUp";
+      plasmashell."move active task to right" = "Meta+Ctrl+Shift+PgDown";
       plasmashell."next activity" = "Meta+A";
       plasmashell."previous activity" = "Meta+Shift+A";
       plasmashell.repeat_action = [ ];
@@ -302,14 +337,15 @@
       "services/org.kde.konsole.desktop"._launch = [ ];
       "services/org.kde.krunner.desktop"._launch = [
         "Search"
-        "Meta+R"
-        "Alt+F2"
         "Alt+Space"
+        "Alt+F2"
+        "Meta+R"
       ];
+      "services/org.kde.screenreader.desktop".toggleScreenReader = [ ];
       "services/org.kde.spectacle.desktop".RecordRegion = "Meta+Shift+R";
       "services/org.kde.spectacle.desktop".RectangularRegionScreenShot = [
-        "Meta+Shift+Print"
         "Print"
+        "Meta+Shift+Print"
       ];
       "services/org.kde.spectacle.desktop"._launch = "Meta+Shift+S";
       "services/org.kde.touchpadshortcuts.desktop".ToggleTouchpad = [
@@ -331,7 +367,7 @@
       dolphinrc.ContentDisplay.UseShortRelativeDates = false;
       dolphinrc.DetailsMode.PreviewSize = 16;
       dolphinrc.General.RememberOpenedTabs = false;
-      dolphinrc.General.ViewPropsTimestamp = "2026,10,26,17,13,54.628";
+      dolphinrc.General.ViewPropsTimestamp = "2026,12,3,22,20,12.184";
       dolphinrc.IconsMode.PreviewSize = 256;
       dolphinrc."KFileDialog Settings"."Places Icons Auto-resize" = false;
       dolphinrc."KFileDialog Settings"."Places Icons Static Size" = 22;
@@ -380,6 +416,8 @@
       kdeglobals.General.toolBarFont = "Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
       kdeglobals.KDE.AnimationDurationFactor = 0.25;
       kdeglobals.KDE.ShowDeleteCommand = false;
+      kdeglobals.KDE.contrast = 4;
+      kdeglobals.KDE.frameContrast = 0.2;
       kdeglobals."KFileDialog Settings"."Allow Expansion" = false;
       kdeglobals."KFileDialog Settings"."Automatically select filename extension" = true;
       kdeglobals."KFileDialog Settings"."Breadcrumb Navigation" = false;
@@ -688,11 +726,7 @@
       kwinrulesrc."1d876bf8-274a-418c-bbc1-c4590b0a48f9".maximizevert = true;
       kwinrulesrc."1d876bf8-274a-418c-bbc1-c4590b0a48f9".maximizevertrule = 3;
       kwinrulesrc."1d876bf8-274a-418c-bbc1-c4590b0a48f9".types = 1;
-      kwinrulesrc.General.count = 1;
-      kwinrulesrc.General.rules = "1d876bf8-274a-418c-bbc1-c4590b0a48f9";
-      kwinrulesrc.a58fca82-4975-4acd-985c-0031aff82c14.desktops = "c289bf6b-ec37-4b9c-afe9-220617bb36ae";
-      kwinrulesrc.a58fca82-4975-4acd-985c-0031aff82c14.desktopsrule = 3;
-      kwinrulesrc.f36e2cca-72a9-4ab9-9121-bf0d5d0c1128.positionrule = 5;
+      kwinrulesrc.General.Order = "1d876bf8-274a-418c-bbc1-c4590b0a48f9";
       plasma-localerc.Formats.LANG = "en_US.UTF-8";
       plasmanotifyrc."Applications/com.usebottles.bottles".Seen = true;
       plasmanotifyrc."Applications/firefox".Seen = true;

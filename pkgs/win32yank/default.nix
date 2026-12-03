@@ -5,7 +5,7 @@
 }:
 
 let
-  win = pkgsCross.mingwW64.rustPlatform;
+  win = pkgsCross.mingw-msvcrt-x86_64.rustPlatform;
 in
 win.buildRustPackage {
   pname = "win32yank";

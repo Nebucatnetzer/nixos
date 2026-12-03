@@ -60,9 +60,6 @@ let
   '';
 in
 {
-  # programs.pi-coding-agent is not yet in our pinned home-manager input.
-  imports = [ ./pi-coding-agent.nix ];
-
   age.secrets.infomaniakAiToken = {
     file = "${inputs.self}/scrts/infomaniak_ai.key.age";
     mode = "600";
@@ -115,8 +112,17 @@ in
     models.providers = { };
 
     context = ../ai/RULES.md;
-    memory = ./MEMORY.md;
   };
+
+  # pi writes to MEMORY.md, so copy it once instead of linking it from the store.
+  home.activation.seedPiMemory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    memory_file="$HOME/.pi/agent/MEMORY.md"
+    if [ ! -f "$memory_file" ]; then
+      ${pkgs.coreutils}/bin/mkdir -p "$HOME/.pi/agent"
+      ${pkgs.coreutils}/bin/cp ${./MEMORY.md} "$memory_file"
+      ${pkgs.coreutils}/bin/chmod +w "$memory_file"
+    fi
+  '';
 
   # The pruner rewrites this file itself (/pruner ...), so copy it once rather than
   # linking it read-only from the store. agent-message batching merges a whole tool
@@ -132,8 +138,7 @@ in
   '';
 
   # Extra pi resources dropped into ~/.pi/agent (auto-discovered by pi, and inside the
-  # bwrap-bound ~/.pi). The trimmed pi-coding-agent.nix module has no options for these,
-  # so wire them directly via home.file to keep that module an upstream drop-in.
+  # bwrap-bound ~/.pi). The home-manager module has no options for most of these.
   home.file = {
     # The read-only posture is mode-dependent for pi, so the modes extension injects it
     # per turn rather than appending it to the system prompt unconditionally.

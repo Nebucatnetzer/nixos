@@ -6,6 +6,7 @@
 }:
 writeShellApplication {
   name = "claude";
+  derivationArgs = { inherit (claude-code) version; };
   runtimeInputs = [
     claude-code
     bubblewrap

@@ -182,7 +182,7 @@ in
       pkgs.dbeaver-bin
       pkgs.keepassxc
       pkgs.kiwix
-      pkgs.libreoffice-qt-fresh
+      pkgs.libreoffice-qt
       pkgs.lollypop
       pkgs.meld
       pkgs.plezy

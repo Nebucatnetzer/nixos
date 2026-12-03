@@ -25,18 +25,13 @@ in
     514
   ];
   services = {
-    phpfpm.pools.librenms.phpOptions = ''
-      "date.timezone" = ${config.time.timeZone}
-      "opcache.enable" = 1
-      "opcache.memory_consumption" = 256
-      log_errors = "on"
-      memory_limit = "${toString config.services.librenms.settings.php_memory_limit}M"
-      post_max_size = "100M"
-      upload_max_filesize = "100M"
-      zend_extension = "opcache"
-    '';
     librenms = {
       enable = true;
+      phpOptions = {
+        "opcache.enable" = 1;
+        "opcache.memory_consumption" = 256;
+        zend_extension = "opcache";
+      };
       database = {
         createLocally = true;
         socket = "/run/mysqld/mysqld.sock";

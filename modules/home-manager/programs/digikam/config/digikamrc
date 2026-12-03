@@ -97,10 +97,10 @@ TreeView Font=Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 Update Type=0
 
 [AlbumFolderView Sidebar]
-CurrentIndex=8216
-Expansion=0,8229,8236,8237,8238,8239,8240,8242,8243,8244,8245,8246,8247,8248,8249,8250,8259,9328,9329,9330,9331,9332,9335,8212,9484,8216,8219,8223,9601
+CurrentIndex=9703
+Expansion=0,8229,8236,8237,8238,8239,8240,8242,8243,8244,8245,8247,8248,8249,8250,8251,8252,8253,8254,8255,8256,8257,8259,9186,9328,9329,9330,9331,9332,9335,9363,8212,9484,8216,8219,8223,9601,9703
 RestoreChecked=false
-Selection=8216
+Selection=9703
 SortColumn=0
 SortOrder=0
 
@@ -135,7 +135,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=554,4
+TagComboBox-Selection=555,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=true
@@ -275,7 +275,7 @@ ColorName_white=White
 ColorName_yellow=Yellow
 
 [CoreDB Settings]
-Recently Used Tags=22,83,49,27,28,844,862,824,941,894
+Recently Used Tags=90,49,55,46,70,69,63,45,28,83
 
 [DMetadata Settings]
 readingAllTags=false
@@ -1013,7 +1013,7 @@ tagPaths=1
 
 [Database Settings]
 Database Connectoptions=
-Database Encrypted Password=AwIQEBA=
+Database Encrypted Password=AwJZWVk=
 Database Hostname=
 Database Name=/home/andreas/data/98_applications/digikam/
 Database Name Face=/home/andreas/data/98_applications/digikam/
@@ -1053,9 +1053,9 @@ DigikamProperties Expanded=true
 FileProperties Expanded=true
 ItemProperties Expanded=true
 LocationProperties Expanded=true
-Minimized=true
+Minimized=false
 PhotographProperties Expanded=true
-RestoreSize=212
+RestoreSize=-1
 RightsProperties Expanded=true
 TagsProperties Expanded=true
 VideoProperties Expanded=true
@@ -1242,7 +1242,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=554,4
+TagComboBox-Selection=555,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 Use Full CPU=false
@@ -1278,10 +1278,10 @@ Last search album tag relation=0
 Last search results restriction=0
 Lower bound for minimum similarity=40
 TagComboBox-Checked=
-TagComboBox-CurrentIndex=554
+TagComboBox-CurrentIndex=555
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=554
+TagComboBox-Selection=555
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=false
@@ -1425,7 +1425,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=554,4
+TagComboBox-Selection=555,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=false
@@ -1873,9 +1873,9 @@ Version Properties Tab=versions
 Version Properties View Mode=2
 
 [MainWindow]
-InitialAlbumID=8216
-SplitterState=AAAA/wAAAAEAAAADAAABbQAAC8oAAAF9Af////8AAAAAAQE=
-ThumbbarState=AAAA/wAAAAD9AAAAAQAAAAIAAAXIAAAAifwBAAAAAfsAAAAmAG0AYQBpAG4AdwBpAG4AZABvAHcAXwB0AGgAdQBtAGIAYgBhAHIIAAAAAAAABcgAAABpAP///wAABcgAAAPvAAAABAAAAAQAAAAIAAAACPwAAAAA
+InitialAlbumID=9703
+SplitterState=AAAA/wAAAAEAAAADAAABbQAABEoAAAF9Af////8AAAAAAQE=
+ThumbbarState=AAAA/wAAAAD9AAAAAQAAAAIAAAvKAAAAifwBAAAAAfsAAAAmAG0AYQBpAG4AdwBpAG4AZABvAHcAXwB0AGgAdQBtAGIAYgBhAHIIAAAAAAAAC8oAAABpAP///wAAC8oAAAevAAAABAAAAAQAAAAIAAAACPwAAAAA
 
 [MaintenanceDlg Settings]
 2 screens: Height=2088
@@ -1903,8 +1903,8 @@ CleanupThumbDatabase=true
 DbCleanup Expanded=false
 Duplicates=false
 Duplicates Expanded=false
-FaceManagement=true
-FaceManagement Expanded=true
+FaceManagement=false
+FaceManagement Expanded=false
 FingerPrints=false
 Fingerprints Expanded=false
 Image Quality Accepted Threshold=60
@@ -1942,10 +1942,10 @@ TagComboBox-RestoreChecked=true
 TagComboBox-Selection=
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
-Thumbnails=false
-Thumbnails Expanded=false
+Thumbnails=true
+Thumbnails Expanded=true
 UseLastSettings=true
-UseMutiCoreCPU=true
+UseMutiCoreCPU=false
 UseWholeAlbumsEntry=true
 UseWholeTagsEntry=false
 duplicatesRestriction=1
@@ -2026,11 +2026,11 @@ hugin_executorBinary[$e]=
 pano_modifyBinary[$e]=
 
 [People Sidebar]
-CurrentIndex=5
-Expansion=4,23,5,78,121,103,117,120,46,102,112,22,82,39,81,108,115,50,49,127,64,72,62,128,32,70,29,83,45,59,116,109,28,75,137,136,66,31,99,132,104,84,87,97,91,44,88,36,93,55,85,124,129,123,131,96,69,27,86,111,134,90,40,74,63,119,133,92,143,107,125,98,146,51,110,106,130,58,126,135,94
+CurrentIndex=78
+Expansion=4,23,5,78,121,103,117,120,46,102,112,22,82,39,81,108,115,50,49,127,64,72,62,128,32,70,29,83,45,59,116,109,28,75,137,1070,1069,136,66,1068,31,99,132,104,84,87,97,91,1073,44,88,36,93,55,85,124,1072,129,123,131,96,69,27,86,111,134,90,40,74,63,119,133,92,143,107,125,98,146,51,110,106,130,58,126,135,94
 FaceScanWidgetExpanded=true
 RestoreChecked=false
-Selection=5
+Selection=78
 SortColumn=0
 SortOrder=0
 
@@ -2247,10 +2247,10 @@ TypeMimeFilter Expanded=true
 
 [TagView Sidebar]
 AutotagScanWidgetExpanded=true
-CurrentIndex=250
-Expansion=0,731,249,251,250,4,121,103,112,22,82,45,85,236,124
+CurrentIndex=23
+Expansion=0,731,249,251,250,4,23,5,78,121,103,112,22,82,45,85,236,124
 RestoreChecked=false
-Selection=250
+Selection=23
 SortColumn=0
 SortOrder=0
 TagsSource=false

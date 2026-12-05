@@ -1,7 +1,11 @@
 _: {
   security.acme = {
     acceptTerms = true;
-    defaults.email = "admin+acme@zweili.ch";
+    defaults = {
+      email = "admin+acme@zweili.ch";
+      # Chrome and Mozilla move away from P-256 certificate keys.
+      keyType = "ec384";
+    };
   };
   services.nginx = {
     enable = true;

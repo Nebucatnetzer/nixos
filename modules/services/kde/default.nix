@@ -73,14 +73,10 @@ in
       # caldav/cardav
       pkgs.kdePackages.akonadi # backend for PIM
       pkgs.kdePackages.akonadi-calendar
-      pkgs.kdePackages.akonadi-calendar-tools
+      pkgs.kdePackages.akonadi-calendar-tools # konsolekalendar for invite import
       pkgs.kdePackages.kaddressbook
       pkgs.kdePackages.kdepim-addons # display calendar events in the taskbar calendar
       pkgs.kdePackages.kdepim-runtime # backend for PIM
-      pkgs.kdePackages.akonadiconsole # required for mail
-      pkgs.kdePackages.akonadi-search # required for mail
-      pkgs.kdePackages.kmail # required for mail
-      pkgs.kdePackages.kmail-account-wizard # required for mail
       pkgs.kdePackages.korganizer # required to connect to caldav
 
       pkgs.kdePackages.kauth
@@ -104,6 +100,12 @@ in
   };
   programs.xwayland.enable = true;
   programs.partition-manager.enable = true;
+  # Plasma enables these by default since 26.11; mail is handled in Emacs.
+  programs.kde-pim = {
+    kmail = false;
+    kontact = false;
+    merkuro = false;
+  };
 
   home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
   home-manager.users.${config.az-username} = {

@@ -46,6 +46,90 @@
 
     (add-hook 'mu4e-view-mode-hook 'visual-line-mode)
 
+    ;; Show Accept, Tentative and Decline buttons on meeting invitations.
+    (require 'mu4e-icalendar)
+
+    (defun az--mu4e-import-invitation (data)
+      "Import an accepted invitation into the default Akonadi calendar.
+DATA is the argument of `mu4e-icalendar-reply': handle, status, event.
+Akonadi then syncs the event to the CalDAV server."
+      (when (and (memq (cadr data) '(accepted tentative))
+                 (executable-find "konsolekalendar"))
+        (let ((ics-file (make-temp-file "az-invitation-" nil ".ics")))
+          (gnus-icalendar-with-decoded-handle (car data)
+                                              (let ((coding-system-for-write 'utf-8))
+                                                (write-region (point-min) (point-max) ics-file nil 'silent)))
+          (make-process
+           :name "konsolekalendar-import"
+           :buffer "*konsolekalendar-import*"
+           :command (list "konsolekalendar" "--import" ics-file)
+           :sentinel
+           (lambda (process _event)
+             (unless (process-live-p process)
+               (delete-file ics-file)
+               (if (zerop (process-exit-status process))
+                   (message "Invitation imported into the calendar")
+                 (message "Calendar import failed, see *konsolekalendar-import*"))))))))
+
+    (advice-add 'mu4e-icalendar-reply :after #'az--mu4e-import-invitation)
+
+    (defun az--icalendar-keep-only-own-attendee ()
+      "Delete every ATTENDEE line of each event except the user's own.
+Runs in the unfolded buffer, so each property is on one line.
+Alarms keep their attendees, because EMAIL alarms need them."
+      (let ((case-fold-search t)
+            (inside-alarm nil)
+            (own-attendee-found nil))
+        (goto-char (point-min))
+        (while (not (eobp))
+          (cond
+           ((looking-at-p "BEGIN:VEVENT")
+            (setq own-attendee-found nil)
+            (forward-line 1))
+           ((looking-at-p "BEGIN:VALARM")
+            (setq inside-alarm t)
+            (forward-line 1))
+           ((looking-at-p "END:VALARM")
+            (setq inside-alarm nil)
+            (forward-line 1))
+           ((or inside-alarm (not (looking-at-p "ATTENDEE[;:]")))
+            (forward-line 1))
+           ((and (not own-attendee-found)
+                 (looking-at ".*mailto:\\([^\r\n]+\\)")
+                 (mu4e-personal-address-p (match-string-no-properties 1)))
+            (setq own-attendee-found t)
+            (forward-line 1))
+           (t
+            (delete-line))))))
+
+    ;; Emacs 31 copies all attendees into the reply, and Google ignores it.
+    ;; RFC 5546 allows only the replying attendee in a REPLY.
+    (defun az--mu4e-icalendar-reply-own-attendee (orig-function data)
+      "Call ORIG-FUNCTION with DATA and keep only our ATTENDEE in the reply."
+      (let ((icalendar-pre-parsing-hook
+             (cons #'az--icalendar-keep-only-own-attendee
+                   icalendar-pre-parsing-hook)))
+        (funcall orig-function data)))
+
+    (advice-add 'mu4e-icalendar-reply :around
+                #'az--mu4e-icalendar-reply-own-attendee)
+
+    ;; Emacs 31 creates a hidden unfolded copy for each parse and never kills it.
+    (defun az--icalendar-kill-unfolded-buffers (orig-function &rest arguments)
+      "Call ORIG-FUNCTION with ARGUMENTS, then kill the unfolded buffers it made."
+      (let ((old-buffers (buffer-list)))
+        (unwind-protect
+            (apply orig-function arguments)
+          (dolist (buffer (buffer-list))
+            (when (and (not (memq buffer old-buffers))
+                       (string-prefix-p " *UNFOLDED:" (buffer-name buffer)))
+              (kill-buffer buffer))))))
+
+    (advice-add 'gnus-icalendar-event-from-buffer :around
+                #'az--icalendar-kill-unfolded-buffers)
+    (advice-add 'gnus-icalendar-event-reply-from-buffer :around
+                #'az--icalendar-kill-unfolded-buffers)
+
     (setopt mu4e-maildir-shortcuts
             '(("/personal/INBOX" . ?i)
               ("/personal/Sent" . ?s)

@@ -42,6 +42,8 @@
       port = 465;
       tls = true;
       tls_starttls = false; # <-- CRITICAL FOR PORT 465
+      # GnuTLS prefers P-256 by default. Prefer P-384, then X25519.
+      tls_priorities = "NORMAL:-GROUP-ALL:+GROUP-SECP384R1:+GROUP-X25519";
     };
     setSendmail = true;
     accounts = {

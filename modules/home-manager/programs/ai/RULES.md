@@ -35,7 +35,49 @@ to apply changes) live with the harness, not here.
 - Use the scratchpad only for your own intermediate work. Anything I need must come to me
   another way.
 - If a file is too large for chat, or is not text, ask me for write access to `workbench/`
-  in the project root. Write there only when I allow it.
+  in the project root. Write there only when I allow it. Check scripts are the exception,
+  see "Commands I run for you".
+
+## Commands I run for you
+
+Some checks must run outside the sandbox: on other hosts, with network access, in my home
+directory, or as root. I run them. Prepare them so that they work on the first try.
+
+- **Know the host.** Read `/etc/hostname` before you write host-specific steps. Say on
+  which host each command runs. Untracked files, for example in `workbench/`, exist only
+  in the checkout on this host.
+- **Bring the dependencies.** Do not assume that a tool is installed on the target host.
+  If it is not in that host's system packages, wrap the command in
+  `nix shell nixpkgs#<package> --command ...`. On the NixOS hosts the `nixpkgs` registry
+  entry is pinned to this flake's input, so the versions match the system.
+- **Write a script for more than two commands.** Put it in `workbench/<topic>_checks.sh`
+  and make it executable. You may write it without asking, because `workbench/` is
+  git-ignored. Keep it read-only and mention any `sudo` in its header comment. Run
+  `bash -n` and `shellcheck` on it before you hand it over. Put the dependencies in a
+  nix shell shebang, so that I only run the path:
+
+  ```bash
+  #!/usr/bin/env nix
+  #! nix shell nixpkgs#openssl nixpkgs#dig
+  #! nix --command bash
+  # shellcheck shell=bash
+  ```
+
+- **Collect the output in `workbench/`.** Each run writes `workbench/<host>.log`. Read the
+  logs yourself instead of asking me to paste them.
+- **Reach the other hosts from this one.** Send the script over SSH, so that it does not
+  need to exist there. The remote host still uses the shebang. Give me one block:
+
+  ```sh
+  cd ~/.nixos
+  workbench/topic_checks.sh 2>&1 | tee "workbench/$(hostname).log"
+  for host in gwyn capricorn; do  # every host except this one
+    ssh "$host.vpn.zweili.org" \
+      'script=$(mktemp) && cat >"$script" && chmod +x "$script" &&
+       "$script"; rm "$script"' \
+      < workbench/topic_checks.sh > "workbench/$host.log" 2>&1
+  done
+  ```
 
 ## Guiding a change
 

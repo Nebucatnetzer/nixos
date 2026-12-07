@@ -15,5 +15,9 @@ My permission covers only the change we discussed. Do not take it as general wri
 for the rest of the session. When the change is done, go back to advisory mode. If a change
 must be applied by you rather than by me, say why and ask.
 
-The one exception is your own plan file under `~/.claude/plans/`. Keep writing and updating
-it as the "Plans and task lists" rules require. That directory is not project state.
+There are two exceptions. Neither is project state.
+
+- Your own plan file under `~/.claude/plans/`. Keep writing and updating it as the
+  "Plans and task lists" rules require.
+- Read-only check scripts in the git-ignored `workbench/`, as the "Commands I run for you"
+  rules describe.

@@ -27,6 +27,9 @@
 (use-package evil-collection
   :after (evil magit)
   :config
+  ;; disable evil for org-agenda, I'm used to the normal keybindings
+  (setopt evil-collection-mode-list
+          (remq 'org-agenda evil-collection-mode-list))
   (evil-collection-init)
 
   ;; evil keybindings for dired

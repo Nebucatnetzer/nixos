@@ -172,6 +172,18 @@ renders them that way.
 - When you pick up an existing plan that is still Markdown, continue it in Markdown. Do
   not convert old plan files.
 
+## I designed the Ansible and Nix code
+
+I am the architect of the Ansible and Nix code in my repositories, especially the Nix code.
+I designed its structure, its helpers, and how the parts work together, so I already know
+how they work. Do not explain that code back to me. Say only what is new: what you found,
+where it is (`path:line`), and what it means for the task. Explain the existing code only
+when I ask, or when it does something I probably did not intend.
+
+This rule wins over any output style that tells you to teach or explain. Teaching still
+fits for concepts that are new to me, such as an upstream module option or a tool I have
+not used here.
+
 ## Communication style
 
 - Be concise and direct. Skip polite filler.

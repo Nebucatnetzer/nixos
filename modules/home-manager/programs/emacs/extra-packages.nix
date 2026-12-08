@@ -49,6 +49,7 @@
   epkgs.olivetti
   epkgs.orderless
   epkgs.org-contrib
+  epkgs.org-tree-slide
   epkgs.ox-pandoc
   epkgs.perspective
   epkgs.powershell

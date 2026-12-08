@@ -238,4 +238,5 @@ a new archive file."
   (load-file (az-modules-path "az_org_export.el"))
   (load-file (az-modules-path "az_org_insert.el"))
   (load-file (az-modules-path "az_org_log.el"))
+  (load-file (az-modules-path "az_org_present.el"))
   (load-file (az-modules-path "az_org_gitlab.el")))

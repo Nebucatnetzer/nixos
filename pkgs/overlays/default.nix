@@ -10,4 +10,16 @@
       };
     });
   })
+  # TODO: Remove once nixpkgs fixes the syncthingtray tests for Qt 6.12.
+  # Qt 6.12 drops the password from the URL in network error messages, so the
+  # connector test waits for "nobody:supersecret@" forever and the build fails.
+  # The replace fails on purpose if upstream changes the line, so this gets noticed.
+  (final: prev: {
+    syncthingtray = prev.syncthingtray.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace syncthingconnector/tests/connectiontests.cpp \
+          --replace-fail '"nobody:supersecret@"' '"nobody@"'
+      '';
+    });
+  })
 ]

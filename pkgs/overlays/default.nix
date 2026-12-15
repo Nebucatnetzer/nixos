@@ -23,4 +23,5 @@
     });
   })
   (import ./nix-direnv.nix)
+  (import ./direnv.nix)
 ]

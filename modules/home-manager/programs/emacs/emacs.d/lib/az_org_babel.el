@@ -1,5 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 (with-eval-after-load 'org
+  (setq org-babel-default-header-args:shell '((:results . "output")))
+
   ;; Single owner of the registry: `org-babel-do-load-languages' replaces the
   ;; variable wholesale, so every enabled language must be listed here.
   (org-babel-do-load-languages
@@ -33,10 +35,6 @@
   ;; Both one-off forms pop *Org-Babel Error* on a cold run: nix writes
   ;; download progress to stderr and `org-babel-eval' treats any stderr as
   ;; failure, even when the block succeeded.
-
-  ;; Without this a bare shell block returns its stdout whitespace-split into
-  ;; a table, because `org-babel-result-cond' only sees ":results replace".
-  (setq org-babel-default-header-args:shell '((:results . "output")))
 
   (defun org-babel-execute:nix (body _params)
     "Evaluate BODY as a Nix expression and return the result."

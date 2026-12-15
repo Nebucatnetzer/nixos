@@ -22,4 +22,5 @@
       '';
     });
   })
+  (import ./nix-direnv.nix)
 ]

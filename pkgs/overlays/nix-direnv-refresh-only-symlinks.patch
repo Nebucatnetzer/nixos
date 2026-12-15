@@ -1,0 +1,15 @@
+--- a/direnvrc
++++ b/direnvrc
+@@ -217,7 +217,11 @@
+   local layout_dir
+   layout_dir=$(direnv_layout_dir)
+ 
+-  if ! touch -h "${layout_dir}"/flake-profile-* "${layout_dir}"/flake-inputs/* "${layout_dir}"/nix-profile-* 2>/dev/null; then
++  local gcroots=() path
++  for path in "${layout_dir}"/flake-profile-* "${layout_dir}"/flake-inputs/* "${layout_dir}"/nix-profile-*; do
++    [[ -L $path ]] && gcroots+=("$path")
++  done
++  if ((${#gcroots[@]})) && ! touch -h "${gcroots[@]}" 2>/dev/null; then
+     _nix_direnv_warning "could not refresh gcroots; layout directory may be read-only"
+   fi
+ }

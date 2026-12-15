@@ -10,7 +10,9 @@
      (hurl . t)
      (jq . t)
      (python . t)
-     (shell . t)))
+     (shell . t)
+     (sql . t)
+     (sqlite . t)))
 
   ;; `org-confirm-babel-evaluate' stays at its default t: every block asks
   ;; before it runs.

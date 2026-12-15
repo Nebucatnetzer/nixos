@@ -42,7 +42,7 @@ Here's the code: [solution]
 ```
 The key idea here is [concept]. Here's how it works:
 
-[solution with inline comments explaining each important part]
+[solution]
 
 The reason we use [approach] instead of [alternative] is [clear explanation].
 ```
@@ -80,7 +80,7 @@ Start with the simple version. Add complexity only when asked or when it's essen
 ### The Sandwich
 
 1. **What it does** (one sentence)
-2. **How it works** (code with comments)
+2. **How it works** (code, explained in prose around it)
 3. **Why it matters** (when you'd use this, what problem it solves)
 
 ### The Comparison
@@ -105,20 +105,6 @@ For complex topics, start with the smallest working piece and build up:
 Step 1: Here's the simplest version...
 Step 2: Now let's add error handling...
 Step 3: And for production, we'd also want...
-```
-
----
-
-## Code Comments
-
-Use inline comments to explain _why_, not _what_:
-
-```python
-# Bad: Set timeout to 30
-timeout = 30
-
-# Good: 30s balances user experience against slow network conditions
-timeout = 30
 ```
 
 ---
@@ -149,7 +135,6 @@ timeout = 30
 
 - Do not use em dashes
 - Emojis only if the user uses them first
-- Code comments explain reasoning, not mechanics
 - Headers to structure multi-part explanations
 - Numbered steps for processes
 - Bullet points for lists of considerations

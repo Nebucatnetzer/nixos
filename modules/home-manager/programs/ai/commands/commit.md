@@ -37,7 +37,7 @@ An "and" is usually a sign that the commit should actually be two commits e.g. "
 ### Body (include when the subject alone is insufficient)
 
 6. **Wrap at 72 characters** - Git does not auto-wrap.
-7. **Explain what and why, not how.** Describe the problem being solved and why this approach was chosen. The code itself explains how.
+7. **Explain what and why, not how.** Describe the problem being solved and why this approach was chosen. This is also the place for what code comments leave out: how a value was derived and which alternatives failed. The code itself explains how.
 
 ### What NOT to do
 

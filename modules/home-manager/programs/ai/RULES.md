@@ -204,7 +204,7 @@ You write code for the timezone Europe/Zurich.
 
 When suppressing a linter warning or disabling a lint rule inline, place the suppression
 comment directly next to the offending code (same line or immediately above it). Every
-suppression must be accompanied by a comment explaining why it is justified.
+suppression carries one short reason that explains why it is safe, not which rule it is.
 
 **Format:**
 
@@ -227,17 +227,29 @@ Rules:
 - File-level or global suppressions are allowed, but require two conditions:
   1. The rule being disabled is already commonly suppressed across the codebase.
   2. Ask for explicit approval before adding a global suppression.
-- The rationale must explain _why_ the suppression is safe, not just restate the rule.
 - Prefer fixing the underlying issue over suppressing it. Suppression is a last resort.
 
 ## Code comments
 
-Keep comments terse: one short line, only where the reason is genuinely non-obvious
-(surprising ordering, a workaround, a deliberate deviation). Don't restate what the
-code already says. Write them in the plain English described below.
+Write few comments. A comment holds only what the next reader needs to change the code
+safely and cannot see in the code. Everything else goes in the commit message.
 
-If the reason needs more than about three lines, the code is the problem. Name the
-constant, extract a function, or move the derivation into a doc or a linked issue.
+The test: text about the change goes in the commit message. That covers why it was made,
+what it replaces, what was tried, and how a value was found. Text that stays true as long
+as the code does not change may go in a comment.
+
+A comment is justified for:
+
+- a constraint the code does not show: ordering, a value that must match another file,
+  a workaround (link the upstream issue).
+- a deliberate deviation that looks like a mistake.
+- a linter suppression or an intentionally ignored error.
+
+Keep it to one line. Two lines are the exception. If you need more, name the constant or
+extract a function, and put the rest in the commit message.
+
+Explain your reasoning in chat, not in the code. This includes the snippets you give me
+when guiding a change.
 
 ## Writing for non-native English speakers
 
@@ -269,7 +281,7 @@ In code comments, and in any other text that lives inside the code, additionally
 - The same applies to names: `metadata_overhead_fraction` reads clearly, `slack_factor`
   does not.
 
-Too literary:
+Too literary and too long:
 
 ```python
 # Share of a newly added slice of a volume that ext4 spends on its own metadata:
@@ -282,14 +294,11 @@ Too literary:
 # and cost a whole extra GiB in the rounding below.
 ```
 
-Plain:
+Plain, with the derivation moved to the commit message:
 
 ```python
-# ext4 uses part of each new slice for metadata: the inode table plus two bitmaps
-# per 128 MiB block group. 7 % covers the worst case, which is the densest inode
-# ratio storage_volume allows (4096 bytes per inode, needs 6.2561 %). Volumes with
-# the default ratio need only 1.5686 % and get more usable space.
-# Use Fraction, not 0.07, because float division can round up and waste a whole GiB.
+# 7 % covers ext4 metadata for the densest inode ratio (needs 6.2561 %).
+# Use Fraction, not 0.07, because float division can round up.
 ```
 
 ## Testing
@@ -354,7 +363,8 @@ Apply these as judgment calls, not rigid rules.
 - **Sparse is better than dense.** Whitespace and line breaks are free.
 - **Readability counts.** Optimize for the next reader.
 - **Special cases aren't special enough to break the rules. Although practicality beats
-  purity.** Follow conventions consistently; deviate only for a concrete, documented reason.
+  purity.** Follow conventions consistently; deviate only for a concrete reason, and give
+  it in the commit message.
 - **Errors should never pass silently. Unless explicitly silenced.** Handle errors
   explicitly; when silencing is intentional, say so with a comment.
 - **In the face of ambiguity, refuse the temptation to guess.** Ask when a contract is unclear.

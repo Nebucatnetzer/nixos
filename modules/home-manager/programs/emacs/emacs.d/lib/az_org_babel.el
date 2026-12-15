@@ -36,4 +36,15 @@
 
   ;; Without this a bare shell block returns its stdout whitespace-split into
   ;; a table, because `org-babel-result-cond' only sees ":results replace".
-  (setq org-babel-default-header-args:shell '((:results . "output"))))
+  (setq org-babel-default-header-args:shell '((:results . "output")))
+
+  (defun org-babel-execute:nix (body _params)
+    "Evaluate BODY as a Nix expression and return the result."
+    (let ((file (org-babel-temp-file "nix-" ".nix")))
+      (with-temp-file file
+        (insert body))
+      (org-babel-eval (concat "nix-instantiate --eval --strict "
+                              (org-babel-process-file-name file))
+                      "")))
+
+  (add-to-list 'org-src-lang-modes '("nix" . nix-ts)))

@@ -7,6 +7,7 @@
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((emacs-lisp . t)
+     (hurl . t)
      (jq . t)
      (python . t)
      (shell . t)))

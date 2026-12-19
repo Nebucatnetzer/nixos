@@ -225,34 +225,34 @@
         "Meta+="
       ];
       kwin.view_zoom_out = "Meta+-";
-      "kwin/$InverseAction"."Cycle Overview" = "Cycle Overview Opposite";
+      "kwin/$InverseAction"."Cycle Overview Opposite" = "Cycle Overview";
       "kwin/$InverseAction"."Decrease Opacity" = "Increase Opacity";
       "kwin/$InverseAction"."Switch One Desktop Down" = "Switch One Desktop Up";
       "kwin/$InverseAction"."Switch One Desktop to the Right" = "Switch One Desktop to the Left";
-      "kwin/$InverseAction"."Switch Window Down" = "Switch Window Up";
-      "kwin/$InverseAction"."Switch Window Left" = "Switch Window Right";
-      "kwin/$InverseAction"."Switch to Next Screen" = "Switch to Previous Screen";
+      "kwin/$InverseAction"."Switch Window Right" = "Switch Window Left";
+      "kwin/$InverseAction"."Switch Window Up" = "Switch Window Down";
       "kwin/$InverseAction"."Switch to Previous Desktop" = "Switch to Next Desktop";
-      "kwin/$InverseAction"."Switch to Screen Below" = "Switch to Screen Above";
+      "kwin/$InverseAction"."Switch to Previous Screen" = "Switch to Next Screen";
+      "kwin/$InverseAction"."Switch to Screen Above" = "Switch to Screen Below";
       "kwin/$InverseAction"."Switch to Screen to the Right" = "Switch to Screen to the Left";
       "kwin/$InverseAction"."Walk Through Windows" = "Walk Through Windows (Reverse)";
-      "kwin/$InverseAction"."Walk Through Windows Alternative (Reverse)" =
-        "Walk Through Windows Alternative";
-      "kwin/$InverseAction"."Walk Through Windows of Current Application" =
-        "Walk Through Windows of Current Application (Reverse)";
-      "kwin/$InverseAction"."Walk Through Windows of Current Application Alternative (Reverse)" =
-        "Walk Through Windows of Current Application Alternative";
-      "kwin/$InverseAction"."Window Lower" = "Window Raise";
-      "kwin/$InverseAction"."Window One Desktop Down" = "Window One Desktop Up";
+      "kwin/$InverseAction"."Walk Through Windows Alternative" =
+        "Walk Through Windows Alternative (Reverse)";
+      "kwin/$InverseAction"."Walk Through Windows of Current Application (Reverse)" =
+        "Walk Through Windows of Current Application";
+      "kwin/$InverseAction"."Walk Through Windows of Current Application Alternative" =
+        "Walk Through Windows of Current Application Alternative (Reverse)";
+      "kwin/$InverseAction"."Window Grow Vertical" = "Window Shrink Vertical";
+      "kwin/$InverseAction"."Window One Desktop Up" = "Window One Desktop Down";
       "kwin/$InverseAction"."Window One Desktop to the Right" = "Window One Desktop to the Left";
       "kwin/$InverseAction"."Window One Screen Up" = "Window One Screen Down";
       "kwin/$InverseAction"."Window One Screen to the Right" = "Window One Screen to the Left";
-      "kwin/$InverseAction"."Window Pack Left" = "Window Pack Right";
-      "kwin/$InverseAction"."Window Pack Up" = "Window Pack Down";
+      "kwin/$InverseAction"."Window Pack Down" = "Window Pack Up";
+      "kwin/$InverseAction"."Window Pack Right" = "Window Pack Left";
+      "kwin/$InverseAction"."Window Raise" = "Window Lower";
       "kwin/$InverseAction"."Window Shrink Horizontal" = "Window Grow Horizontal";
-      "kwin/$InverseAction"."Window Shrink Vertical" = "Window Grow Vertical";
-      "kwin/$InverseAction"."Window to Next Screen" = "Window to Previous Screen";
-      "kwin/$InverseAction"."Window to Previous Desktop" = "Window to Next Desktop";
+      "kwin/$InverseAction"."Window to Next Desktop" = "Window to Previous Desktop";
+      "kwin/$InverseAction"."Window to Previous Screen" = "Window to Next Screen";
       mediacontrol.mediavolumedown = [ ];
       mediacontrol.mediavolumeup = [ ];
       mediacontrol.nextmedia = "Media Next";

@@ -24,7 +24,6 @@
     :bind
     (("<f5>" . az-open-notes)
      :map az-notes-map
-     ("C-r" . denote-rename-file)
      ("C-p" . az-note-from-region)
      ("C-l" . denote-link)
      ("C-n" . denote-subdirectory))
@@ -57,7 +56,8 @@
             denote-dired-directories (list denote-directory)
             denote-dired-directories-include-subdirectories t
             denote-excluded-directories-regexp
-            "20_pictures\\|98_applications")
+            ;; /attachments must match az-notebook-attachments-directory.
+            "20_pictures\\|98_applications\\|/attachments\\'")
     (setq denote-org-front-matter az-denote-org-front-matter
           denote-yaml-front-matter "---\ntitle: %s\ndate: %s\ntags: %s\nidentifier: %S\n---\n\n"))
 

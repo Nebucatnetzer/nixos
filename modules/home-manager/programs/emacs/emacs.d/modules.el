@@ -24,6 +24,7 @@
 ;; note taking and writing
 (load-file (az-modules-path "az_denote.el"))
 (load-file (az-modules-path "az_org_core.el"))
+(load-file (az-modules-path "az_notebook.el"))
 (load-file (az-modules-path "az_pdf_tools.el"))
 (load-file (az-modules-path "az_writing.el"))
 

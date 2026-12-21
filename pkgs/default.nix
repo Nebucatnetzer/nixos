@@ -40,6 +40,24 @@ rec {
   darktable-purge-missing = pkgs.callPackage ./darktable-purge-missing {
     darktable = unstable-pkgs.darktable;
   };
+  darktable-upstream =
+    let
+      releaseVersion = "5.7.0";
+    in
+    unstable-pkgs.darktable.overrideAttrs (old: {
+      version = "${releaseVersion}-unstable-2026-12-19";
+      src = unstable-pkgs.fetchFromGitHub {
+        owner = "darktable-org";
+        repo = "darktable";
+        rev = "d6d030cac99d3ecb736b816077af5dedddcf5a7c";
+        fetchSubmodules = true;
+        hash = "sha256-p6NatpdASKogd/GpYRgPDGRnWwrHuANizQqIW/fxAsg=";
+      };
+      buildInputs = old.buildInputs ++ [ unstable-pkgs.libarchive ];
+      # Without .git, darktable reports "unknown-version".
+      cmakeFlags = old.cmakeFlags ++ [ "-DPROJECT_VERSION=${releaseVersion}" ];
+      preVersionCheck = "version=${releaseVersion}";
+    });
   date-to-filename = pkgs.callPackage ./date-to-filename { };
   denote-rename = pkgs.callPackage ./denote-rename { };
   download-articles = pkgs.callPackage ./download-articles { };

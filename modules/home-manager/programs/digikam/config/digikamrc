@@ -48,6 +48,7 @@ Preview Load Full Image Size=true
 Preview Magnifier Size=150
 Preview Magnifier Zoom Factor=1.5
 Preview Overlay=true
+Preview Pan Icon Widget=true
 Preview Raw Use Loading Data=0
 Preview Scale Fit To Window=false
 Preview Show Icons=true
@@ -97,10 +98,10 @@ TreeView Font=Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 Update Type=0
 
 [AlbumFolderView Sidebar]
-CurrentIndex=9703
+CurrentIndex=9601
 Expansion=0,8229,8236,8237,8238,8239,8240,8242,8243,8244,8245,8247,8248,8249,8250,8251,8252,8253,8254,8255,8256,8257,8259,9186,9328,9329,9330,9331,9332,9335,9363,8212,9484,8216,8219,8223,9601,9703
 RestoreChecked=false
-Selection=9703
+Selection=9601
 SortColumn=0
 SortOrder=0
 
@@ -135,7 +136,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=409,4
+TagComboBox-Selection=580,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=true
@@ -1013,7 +1014,7 @@ tagPaths=1
 
 [Database Settings]
 Database Connectoptions=
-Database Encrypted Password=AwI3Nzc=
+Database Encrypted Password=AwJ1dXU=
 Database Hostname=
 Database Name=/home/andreas/data/98_applications/digikam/
 Database Name Face=/home/andreas/data/98_applications/digikam/
@@ -1235,6 +1236,8 @@ Face Detection Model=0
 Face Detection Size=3
 Face Recognition Accuracy=9
 Face Recognition Model=0
+Face Scan All File Types=true
+Face Scan File Types=
 Face Scan Main Task=Detect
 Face Scan Task=0
 Face Use Full CPU=true
@@ -1242,7 +1245,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=409,4
+TagComboBox-Selection=580,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 Use Full CPU=false
@@ -1278,10 +1281,10 @@ Last search album tag relation=0
 Last search results restriction=0
 Lower bound for minimum similarity=40
 TagComboBox-Checked=
-TagComboBox-CurrentIndex=409
+TagComboBox-CurrentIndex=580
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=409
+TagComboBox-Selection=580
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=false
@@ -1425,7 +1428,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=409,4
+TagComboBox-Selection=580,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=false
@@ -1873,9 +1876,9 @@ Version Properties Tab=versions
 Version Properties View Mode=2
 
 [MainWindow]
-InitialAlbumID=9703
+InitialAlbumID=9601
 SplitterState=AAAA/wAAAAEAAAADAAABbQAABEoAAAF9Af////8AAAAAAQE=
-ThumbbarState=AAAA/wAAAAD9AAAAAQAAAAIAAAvKAAAAifwBAAAAAfsAAAAmAG0AYQBpAG4AdwBpAG4AZABvAHcAXwB0AGgAdQBtAGIAYgBhAHIIAAAAAAAAC8oAAABpAP///wAABEoAAAPvAAAABAAAAAQAAAAIAAAACPwAAAAA
+ThumbbarState=AAAA/wAAAAD9AAAAAQAAAAIAAAvKAAAAifwBAAAAAfsAAAAmAG0AYQBpAG4AdwBpAG4AZABvAHcAXwB0AGgAdQBtAGIAYgBhAHIIAAAAAAAAC8oAAABpAP///wAAC8oAAAclAAAABAAAAAQAAAAIAAAACPwAAAAA
 
 [MaintenanceDlg Settings]
 2 screens: Height=2088

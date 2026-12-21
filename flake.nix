@@ -96,6 +96,7 @@
           # Zotero comes from the pinned commit, with the dependencies it was built
           # against there.
           (final: prev: { inherit (zotero-pkgs) zotero; })
+          (import ./pkgs/overlays/darktable.nix)
         ];
       };
       zotero-pkgs = import nixpkgs-zotero {

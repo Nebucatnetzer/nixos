@@ -31,7 +31,6 @@ in
 {
   imports = [
     "${inputs.self}/modules/services/nginx-acme-base"
-    "${inputs.self}/modules/services/telegram-notifications"
   ];
   # Webserver setup
   services.nginx = {

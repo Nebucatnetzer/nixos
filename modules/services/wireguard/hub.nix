@@ -61,11 +61,11 @@ in
 {
   networking.firewall.allowedUDPPorts = [ port ];
 
-  # masquerade so forwardLan spokes reach the LAN; forwardRules decides who is forwarded
+  # Only for the forwarding sysctl. No internalInterfaces: the nat module would
+  # accept all wg0 traffic before forwardRules.
   networking.nat = {
     enable = true;
     inherit externalInterface;
-    internalInterfaces = [ "wg0" ];
   };
 
   networking.wg-quick.interfaces.wg0 = {
@@ -73,6 +73,7 @@ in
     address = [ "${IP}/32" ];
     listenPort = port;
 
+    # masquerade so forwardLan spokes reach the LAN; forwardRules decides who is forwarded
     postUp = ''
       ${forwardRules "--append"}
       ${iptables} -t nat -A POSTROUTING -s 10.70.89.0/24 -o ${externalInterface} -j MASQUERADE

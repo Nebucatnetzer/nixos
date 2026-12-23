@@ -28,6 +28,7 @@ _: {
         User zweili
         IdentityFile ~/.ssh/zweili.key
     '';
+    includes = [ "config.d/*" ];
     settings."*" = {
       forwardAgent = false;
       addKeysToAgent = "no";

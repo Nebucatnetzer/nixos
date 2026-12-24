@@ -47,11 +47,11 @@ in
   imports = [
     inputs.nixos-hardware.nixosModules.dell-precision-5530
     "${inputs.self}/modules/hardware/common-x86"
-    "${inputs.self}/modules/misc/initrd-ssh"
     "${inputs.self}/modules/profiles/management"
     "${inputs.self}/modules/services/blog"
     "${inputs.self}/modules/services/ddclient"
     "${inputs.self}/modules/services/git-server/landing-page.nix"
+    "${inputs.self}/modules/services/initrd-ssh"
     "${inputs.self}/modules/services/pihole"
     "${inputs.self}/modules/services/freshrss"
     "${inputs.self}/modules/services/librenms"

@@ -5,7 +5,7 @@
     inputs.home-manager.nixosModules.home-manager
     ./misc/common
     ./misc/hosts
-    ./misc/storage-box/options.nix
     ./misc/username
+    ./services/storage-box/options.nix
   ];
 }

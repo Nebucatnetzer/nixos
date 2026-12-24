@@ -7,6 +7,7 @@ let
   commonBtrfsOptions = import ./common_options.nix;
 in
 {
+  _file = ./layout.nix;
   fileSystems."/" = {
     fsType = "btrfs";
     label = btrfsLabel;

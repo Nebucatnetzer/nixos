@@ -19,6 +19,7 @@ let
   port = 51820;
 in
 {
+  _file = ./client.nix;
   networking.firewall.allowedUDPPorts = [ port ];
 
   networking.wg-quick.interfaces.wg0 = {

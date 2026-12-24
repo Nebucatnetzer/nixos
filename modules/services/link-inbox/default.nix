@@ -15,6 +15,7 @@ let
   port = 8082;
 in
 {
+  _file = ./default.nix;
   services.nginx.virtualHosts."${domain}" = {
     listen = [
       {

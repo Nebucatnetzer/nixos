@@ -10,6 +10,7 @@
   ...
 }:
 {
+  _file = ./default.nix;
   services.syncthing = {
     enable = true;
     settings = import "${inputs.self}/modules/services/syncthing/settings.nix" {

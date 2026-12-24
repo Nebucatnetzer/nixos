@@ -11,6 +11,7 @@ let
   homeDirectory = "/home/${config.az-username}";
 in
 {
+  _file = ./default.nix;
   services.syncthing = {
     enable = true;
     user = config.az-username;

@@ -1,6 +1,7 @@
 { domain }:
 { config, inputs, ... }:
 {
+  _file = ./default.nix;
   services.nginx.virtualHosts."${domain}".listen = [
     {
       addr = config.az-hosts.gwyn.wgIp;

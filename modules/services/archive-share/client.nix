@@ -4,6 +4,7 @@
 }:
 { config, ... }:
 {
+  _file = ./client.nix;
   # noauto plus automount and a short mount timeout.
   fileSystems."${path}" = {
     device = "${config.az-hosts.gwyn.wgIp}:${path}";

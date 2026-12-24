@@ -56,6 +56,7 @@ let
   };
 in
 {
+  _file = ./default.nix;
   services.restic = {
     enable = true;
     backups = {

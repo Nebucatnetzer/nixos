@@ -16,6 +16,7 @@ let
   } (builtins.readFile certificateSource);
 in
 {
+  _file = ./default.nix;
   imports = [
     "${inputs.self}/modules/services/snmpd"
   ];

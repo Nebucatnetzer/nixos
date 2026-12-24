@@ -21,6 +21,7 @@ let
   hasResticUser = (config.users.users or { }) ? "restic";
 in
 {
+  _file = ./default.nix;
   # Declared globally in ./options.nix, so that consumers can read it without caring
   # whether this module was instantiated on the host.
   az-storage-box = import ./restic.nix { inherit host path; };

@@ -130,6 +130,7 @@ let
   };
 in
 {
+  _file = ./default.nix;
   imports = [
     "${inputs.self}/modules/services/telegram-notifications"
   ];

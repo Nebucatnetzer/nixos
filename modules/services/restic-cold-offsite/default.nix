@@ -41,6 +41,7 @@ let
   unitName = "restic-cold-refresh";
 in
 {
+  _file = ./default.nix;
   imports = [
     telegramNotifications
   ];

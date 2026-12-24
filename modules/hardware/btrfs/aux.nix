@@ -5,6 +5,7 @@
 }:
 { pkgs, ... }:
 {
+  _file = ./aux.nix;
   boot.supportedFilesystems = [
     "btrfs"
   ];

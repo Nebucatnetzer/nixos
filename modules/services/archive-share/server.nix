@@ -6,6 +6,7 @@
 }:
 { lib, utils, ... }:
 {
+  _file = ./server.nix;
   services.nfs.server = {
     enable = true;
     exports = ''

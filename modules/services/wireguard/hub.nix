@@ -59,6 +59,7 @@ let
   ];
 in
 {
+  _file = ./hub.nix;
   networking.firewall.allowedUDPPorts = [ port ];
 
   # Only for the forwarding sysctl. No internalInterfaces: the nat module would

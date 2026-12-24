@@ -2,6 +2,7 @@
   userEmail ? "andreas@zweili.ch",
 }:
 _: {
+  _file = ./default.nix;
   programs.delta = {
     enable = true;
     enableGitIntegration = true;

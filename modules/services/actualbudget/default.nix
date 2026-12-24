@@ -29,6 +29,7 @@ let
   serviceName = "actual-${name}";
 in
 {
+  _file = ./default.nix;
   imports = [
     "${inputs.self}/modules/services/nginx-acme-base"
   ];

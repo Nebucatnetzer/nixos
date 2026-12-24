@@ -94,6 +94,7 @@ let
   '') requireMountpoints;
 in
 {
+  _file = ./default.nix;
   imports = [
     telegramNotifications
   ];

@@ -9,6 +9,32 @@ provide any garantuees that it will work on other systems. In addition
 some of the scripts required for installation will destroy your data
 when used.
 
+* Module layout
+
+- =systems/<host>= holds what only this host has: hardware, disks and
+  network addresses. It imports the modules that the host runs.
+- =modules/profiles= bundles modules for a role: desktop, management and
+  server. =modules/home-manager/profiles= does the same for home-manager.
+- =modules/services=, =modules/programs= and =modules/hardware= hold one
+  concern per module.
+- =modules/misc= holds only the configuration that every host gets:
+  =common=, =hosts= and =username=.
+- =lib= holds Nix helpers that are not modules and that belong to no
+  single module. A helper that belongs to a module stays next to it,
+  even when other modules use it.
+- A module that takes arguments sets =_file=. Without it, error messages
+  name the host that imports the module, not the module.
+
+** NixOS and home-manager
+
+- =flake.nix= picks the home-manager profile of each host.
+- A NixOS module that also needs user configuration writes it through
+  =home-manager.users=, so the whole feature stays in one module.
+  Examples: =services/kde=, =services/pipewire= and =programs/distrobox=.
+- Home-manager modules read =config.az-hosts= and =config.az-username=,
+  never =nixosConfig=. The standalone WSL configuration has no NixOS
+  system.
+
 * Debug Script
 
 #+begin_src bash

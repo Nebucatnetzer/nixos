@@ -25,5 +25,12 @@ in
         local dt = require "darktable"
         dt.database.import(os.getenv("HOME") .. "/data/20_pictures/0_workbench")
       '';
+      # Link the entries one by one. darktable downloads packs into spektrafilm/packs.
+      xdg.dataFile = {
+        "darktable/spektrafilm/pack.json".source = ./spektrafilm/pack.json;
+        "darktable/spektrafilm/profiles".source = ./spektrafilm/profiles;
+        "darktable/spektrafilm/spectra_lut_athanor2027.f32".source =
+          ./spektrafilm/spectra_lut_athanor2027.f32;
+      };
     };
 }

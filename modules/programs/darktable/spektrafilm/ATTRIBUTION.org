@@ -1,0 +1,23 @@
+#+title: spektrafilm film pack
+
+This folder holds a film pack for the spektrafilm module of darktable. It was built
+with the stock builder at https://piratenpanda.github.io/spektrafilm-stock-repo/.
+Pack hash: 11df63e7. spektrafilm version: 0.3.4.
+
+The files are unchanged from the downloaded pack. All data is licensed under CC BY-SA
+4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
+* Authors
+
+- =pack.json= and 31 profiles: Andrea Volpato (spektrafilm).
+- =spectra_lut_athanor2027.f32=: Paulo Cunha Martins - Alchemy Color (Athanor 2027),
+  https://github.com/alchemy-color/athanor. The stock builder converted it to the
+  darktable table format. Athanor 2027 uses two datasets under CC BY 4.0: Zenodo
+  8346858 and Zenodo 7013793.
+- 29 profiles: MUAStudio Inc. (Fotufilm, https://fotufilm.com), converted for Negs by
+  Noah Haasis.
+- 28 profiles: Noah Haasis (Negs), https://github.com/noahhaasis/negs. Method by Andrea
+  Volpato. The measurement data belongs to the film manufacturers.
+- 2 profiles: spektrafilm-rs contributors.
+
+Each profile names its authors and licence in its =metadata= field.

@@ -108,6 +108,8 @@ in
   };
 
   networking.wg-quick.interfaces.wg0.dns = [ config.az-hosts.gwyn.wgIp ];
+  services.resolved.enable = true;
+  networking.networkmanager.dns = "systemd-resolved";
   networking.hostName = hostname;
   # Disabling the modem as I currently have no use for it.
   networking.modemmanager.enable = false;

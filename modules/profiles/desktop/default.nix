@@ -33,6 +33,7 @@ in
     "${inputs.self}/modules/programs/adb"
     "${inputs.self}/modules/programs/calibre"
     "${inputs.self}/modules/programs/darktable"
+    "${inputs.self}/modules/programs/digikam"
     "${inputs.self}/modules/programs/distrobox"
     "${inputs.self}/modules/programs/droidcam"
     "${inputs.self}/modules/programs/firefox"
@@ -146,9 +147,7 @@ in
       azPkgs.watch-video
 
       # photography packages
-      pkgs.digikam
       pkgs.hugin
-      pkgs.tesseract # OCR in Digikam
 
       pkgs.czkawka
       pkgs.dbeaver-bin

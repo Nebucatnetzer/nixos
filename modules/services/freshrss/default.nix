@@ -4,9 +4,9 @@
   ...
 }:
 let
-  botBlockRegex = import "${inputs.self}/modules/services/nginx/lib/nginx-bot-block.nix";
-  denyPrivateNetworks = import "${inputs.self}/modules/services/lib/deny-private-networks.nix";
-  mariadbTuning = import "${inputs.self}/modules/services/mariadb/lib/mariadb-tuning.nix";
+  botBlockRegex = import "${inputs.self}/lib/nginx-bot-block.nix";
+  denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
+  mariadbTuning = import ./mariadb-tuning.nix;
 in
 {
   age.secrets.freshrss_db_pass = {

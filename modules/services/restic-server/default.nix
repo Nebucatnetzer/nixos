@@ -9,7 +9,7 @@ let
   # Hours without a recorded backup before the age check alerts.
   maxBackupAge = 48;
   repository = "/var/lib/restic-server";
-  ageGuard = pkgs.callPackage "${inputs.self}/modules/misc/restic/age_guard.nix" {
+  ageGuard = pkgs.callPackage "${inputs.self}/lib/restic/age_guard.nix" {
     maxAge = maxBackupAge;
     name = "restic-repository-age";
     inherit sendToTelegram;

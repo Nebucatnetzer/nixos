@@ -14,5 +14,5 @@
     virtualHost = domain;
   };
   systemd.services."phpfpm-${config.services.rss-bridge.pool}".serviceConfig =
-    import "${inputs.self}/modules/services/lib/deny-private-networks.nix";
+    import "${inputs.self}/lib/deny-private-networks.nix";
 }

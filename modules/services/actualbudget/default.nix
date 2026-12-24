@@ -25,7 +25,7 @@ let
     ];
   };
   dataDirectory = "/var/lib/actualbudget/${name}";
-  denyPrivateNetworks = import "${inputs.self}/modules/services/lib/deny-private-networks.nix";
+  denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
   serviceName = "actual-${name}";
 in
 {

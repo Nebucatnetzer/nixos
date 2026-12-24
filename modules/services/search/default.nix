@@ -5,8 +5,8 @@
   ...
 }:
 let
-  botBlockRegex = import "${inputs.self}/modules/services/nginx/lib/nginx-bot-block.nix";
-  denyPrivateNetworks = import "${inputs.self}/modules/services/lib/deny-private-networks.nix";
+  botBlockRegex = import "${inputs.self}/lib/nginx-bot-block.nix";
+  denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
   searxngHtpasswd = config.age.secrets.searxngHtpasswd.path;
   searxngEnv = config.age.secrets.searxngEnv.path;
 in

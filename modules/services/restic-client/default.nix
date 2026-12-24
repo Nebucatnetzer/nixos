@@ -31,7 +31,7 @@ let
   maxBackupAge = 48;
   unitName = "restic-${name}";
 
-  ageGuard = pkgs.callPackage "${inputs.self}/modules/misc/restic/age_guard.nix" {
+  ageGuard = pkgs.callPackage "${inputs.self}/lib/restic/age_guard.nix" {
     maxAge = maxBackupAge;
     name = "${unitName}-age";
     inherit sendToTelegram;
@@ -136,7 +136,7 @@ in
 
       echo "Start path backups"
       ${restic} backup \
-        --exclude-file=${inputs.self}/modules/misc/restic/client_excludes.txt \
+        --exclude-file=${inputs.self}/lib/restic/client_excludes.txt \
         --one-file-system \
         --tag "${tag}" ${lib.concatStringsSep " " (paths ++ systemPaths)}
 

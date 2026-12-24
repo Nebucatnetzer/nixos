@@ -35,7 +35,7 @@ let
           "$@"
     '';
   };
-  sharedExcludeFile = "${inputs.self}/modules/misc/restic/client_excludes.txt";
+  sharedExcludeFile = "${inputs.self}/lib/restic/client_excludes.txt";
   sourceRepository = "rest:http://${config.az-hosts.gwyn.wgIp}:8123";
   telegramNotifications = "${inputs.self}/modules/services/telegram-notifications";
   unitName = "restic-cold-refresh";

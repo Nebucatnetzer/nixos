@@ -1,4 +1,4 @@
-{ config, nixosConfig, ... }:
+{ config, ... }:
 {
   programs = {
     dircolors = {
@@ -75,7 +75,7 @@
 
   home = {
     homeDirectory = "/home/${config.home.username}";
-    username = nixosConfig.az-username;
+    username = config.az-username;
     stateVersion = "24.11";
     sessionVariables = {
       EDITOR = "vim";

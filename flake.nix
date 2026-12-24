@@ -138,13 +138,15 @@
       homeConfigurations = {
         "zweili@CO-NB-102" = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          modules = [ ./modules/home-manager/profiles/work-wsl.nix ];
-          extraSpecialArgs = {
-            inherit inputs unstable-pkgs;
-            nixosConfig = {
+          modules = [
+            ./modules/home-manager/profiles/work-wsl.nix
+            {
               az-hosts = import "${inputs.self}/modules/misc/hosts/hosts.nix";
               az-username = "zweili";
-            };
+            }
+          ];
+          extraSpecialArgs = {
+            inherit inputs unstable-pkgs;
           };
         };
       };

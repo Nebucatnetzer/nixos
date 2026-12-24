@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
   rapid = pkgs.rapid-photo-downloader;
   rapidDesktop = pkgs.makeDesktopItem {
@@ -26,4 +26,12 @@ in
     rapid
     rapidDesktop
   ];
+
+  home-manager.users.${config.az-username} =
+    { config, ... }:
+    {
+      # Rapid Photo Downloader writes its config through this symlink.
+      home.file.".config/Rapid Photo Downloader/Rapid Photo Downloader.conf".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.nixos/modules/programs/rapid-photo-downloader/config/Rapid Photo Downloader.conf";
+    };
 }

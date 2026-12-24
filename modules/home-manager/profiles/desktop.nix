@@ -10,7 +10,6 @@
     "${inputs.self}/modules/home-manager/programs/beets"
     "${inputs.self}/modules/home-manager/programs/mpv"
     "${inputs.self}/modules/home-manager/programs/pi"
-    "${inputs.self}/modules/home-manager/programs/rapid-photo-downloader"
     "${inputs.self}/modules/home-manager/services/desktop-base"
     ./management.nix
   ];

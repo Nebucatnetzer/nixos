@@ -7,6 +7,25 @@
 }:
 let
   azPkgs = import "${inputs.self}/pkgs" { inherit pkgs unstable-pkgs; };
+  wifiOffOnEthernet = pkgs.writeShellApplication {
+    name = "wifi-off-on-ethernet";
+    runtimeInputs = [
+      config.networking.networkmanager.package
+      pkgs.gnugrep
+    ];
+    text = ''
+      case "$2" in
+        up | down) ;;
+        *) exit 0 ;;
+      esac
+      devices=$(nmcli --terse --fields TYPE,STATE device status)
+      if grep --quiet --line-regexp 'ethernet:connected' <<<"$devices"; then
+        nmcli radio wifi off
+      else
+        nmcli radio wifi on
+      fi
+    '';
+  };
 in
 {
   imports = [
@@ -32,6 +51,9 @@ in
       pkgs.networkmanager-openconnect
       pkgs.networkmanager-openvpn
       pkgs.networkmanager-strongswan
+    ];
+    dispatcherScripts = [
+      { source = "${wifiOffOnEthernet}/bin/wifi-off-on-ethernet"; }
     ];
   };
 

@@ -1,4 +1,3 @@
-{ hostname }:
 {
   config,
   inputs,
@@ -7,6 +6,7 @@
 let
   btrfsAuxModule = import "${inputs.self}/modules/hardware/btrfs/aux.nix";
   btrfsLayout = import "${inputs.self}/modules/hardware/btrfs/layout.nix";
+  hostname = config.networking.hostName;
   nixBuilderModule = import "${inputs.self}/modules/services/nix-remote-builder";
   resticClientModule = import "${inputs.self}/modules/services/restic-client";
   syncthingModule = import "${inputs.self}/modules/services/syncthing";
@@ -63,7 +63,6 @@ in
   };
 
   networking = {
-    hostName = hostname;
     useDHCP = false;
     defaultGateway = config.az-hosts.loki.physicalIp;
     nameservers = [ config.az-hosts.gwyn.physicalIp ]; # pihole runs on gwyn

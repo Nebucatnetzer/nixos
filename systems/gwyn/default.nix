@@ -1,4 +1,3 @@
-{ hostname }:
 {
   config,
   inputs,
@@ -34,6 +33,7 @@ let
   gitServerModule = import "${inputs.self}/modules/services/git-server";
 
   hddBtrfsOptions = import "${inputs.self}/modules/hardware/btrfs/hdd_options.nix";
+  hostname = config.networking.hostName;
   librenmsCertificateModule = import "${inputs.self}/modules/services/librenms-certificate";
   linkInboxModule = import "${inputs.self}/modules/services/link-inbox";
   nixBuilderModule = import "${inputs.self}/modules/services/nix-remote-builder";
@@ -219,7 +219,6 @@ in
   networking = {
     enableIPv6 = false;
     useDHCP = false;
-    hostName = hostname;
     defaultGateway = config.az-hosts.loki.physicalIp;
     nameservers = [ "127.0.0.1" ];
     firewall.allowedTCPPorts = [

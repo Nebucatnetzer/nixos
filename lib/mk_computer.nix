@@ -13,12 +13,13 @@ inputs.nixpkgs.lib.nixosSystem {
   };
   modules = [
     # System configuration for this host
-    (import "${inputs.self}/systems/${hostname}" { inherit hostname; })
+    "${inputs.self}/systems/${hostname}"
     # Common configuration
     "${inputs.self}/modules"
     {
       az-hosts = import "${inputs.self}/modules/misc/hosts/hosts.nix";
       az-username = username;
+      networking.hostName = hostname;
       home-manager.backupFileExtension = "hmbpk";
       home-manager.extraSpecialArgs = {
         inherit inputs unstable-pkgs;

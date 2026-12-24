@@ -1,4 +1,3 @@
-{ hostname }:
 {
   config,
   inputs,
@@ -27,6 +26,7 @@ let
       nmcli connection up yallo
     '';
   };
+  hostname = config.networking.hostName;
   nixBuilderModule = import "${inputs.self}/modules/services/nix-remote-builder";
   resticClientModule = import "${inputs.self}/modules/services/restic-client";
   resticColdOffsite = import "${inputs.self}/modules/services/restic-cold-offsite";
@@ -110,7 +110,6 @@ in
   networking.wg-quick.interfaces.wg0.dns = [ config.az-hosts.gwyn.wgIp ];
   services.resolved.enable = true;
   networking.networkmanager.dns = "systemd-resolved";
-  networking.hostName = hostname;
   # Disabling the modem as I currently have no use for it.
   networking.modemmanager.enable = false;
 

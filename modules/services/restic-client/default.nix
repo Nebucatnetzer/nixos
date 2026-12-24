@@ -45,6 +45,12 @@ let
     ];
   };
 
+  # builtins.path copies only this file, so the unit does not change with each commit.
+  excludeFile = builtins.path {
+    path = "${inputs.self}/lib/restic/client_excludes.txt";
+    name = "client_excludes.txt";
+  };
+
   sendToTelegram = pkgs.callPackage "${telegramNotifications}/send_to_telegram.nix" {
     envFile = config.age.secrets.telegramNotifyEnv.path;
   };
@@ -136,7 +142,7 @@ in
 
       echo "Start path backups"
       ${restic} backup \
-        --exclude-file=${inputs.self}/lib/restic/client_excludes.txt \
+        --exclude-file=${excludeFile} \
         --one-file-system \
         --tag "${tag}" ${lib.concatStringsSep " " (paths ++ systemPaths)}
 

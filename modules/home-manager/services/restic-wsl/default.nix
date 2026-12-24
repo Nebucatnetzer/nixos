@@ -13,7 +13,11 @@
 }:
 let
   backupPaths = if paths == [ ] then [ config.home.homeDirectory ] else paths;
-  excludeFile = "${inputs.self}/lib/restic/client_excludes.txt";
+  # builtins.path copies only this file, so the unit does not change with each commit.
+  excludeFile = builtins.path {
+    path = "${inputs.self}/lib/restic/client_excludes.txt";
+    name = "client_excludes.txt";
+  };
 
   # restic refuses an empty password unless --insecure-no-password is passed to every
   # single command, and that flag cannot be expressed through the environment. Overriding

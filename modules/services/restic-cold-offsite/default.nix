@@ -35,7 +35,11 @@ let
           "$@"
     '';
   };
-  sharedExcludeFile = "${inputs.self}/lib/restic/client_excludes.txt";
+  # builtins.path copies only this file, so the unit does not change with each commit.
+  sharedExcludeFile = builtins.path {
+    path = "${inputs.self}/lib/restic/client_excludes.txt";
+    name = "client_excludes.txt";
+  };
   sourceRepository = "rest:http://${config.az-hosts.gwyn.wgIp}:8123";
   telegramNotifications = "${inputs.self}/modules/services/telegram-notifications";
   unitName = "restic-cold-refresh";

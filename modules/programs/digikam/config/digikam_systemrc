@@ -9,6 +9,7 @@ enableFaceEngine=true
 enableHWTConv=false
 enableHWVideo=true
 enableLogging=false
+enableNlSearch=false
 enableOpenCL=true
 facesEnginePath=/home/andreas/.local/share/digikam/facesengine
 proxyAuth=false

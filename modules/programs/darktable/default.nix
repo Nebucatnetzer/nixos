@@ -20,10 +20,18 @@ in
       # darktable lists soft proof profiles only from color/out.
       home.file.".config/darktable/color/out/SaalDigital_PhotoPrints_matte.icc".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/data/98_applications/photo_profiles/saal_digital_icc/SaalDigital_PhotoPrints_matte.icc";
-      # darktable runs luarc on every start. Import new files from the workbench.
+      # darktable runs luarc on every start.
+      # Import only the original folders, so the exports stay out of the library.
       home.file.".config/darktable/luarc".text = ''
         local dt = require "darktable"
-        dt.database.import(os.getenv("HOME") .. "/data/20_pictures/0_workbench")
+        local workbench = os.getenv("HOME") .. "/data/20_pictures/0_workbench"
+        local fd_command = "${pkgs.fd}/bin/fd --type directory --exact-depth 2"
+          .. " --glob original --format '{}' '" .. workbench .. "'"
+        local listing = io.popen(fd_command)
+        for directory in listing:lines() do
+          dt.database.import(directory)
+        end
+        listing:close()
       '';
       # Link the entries one by one. darktable downloads packs into spektrafilm/packs.
       xdg.dataFile = {

@@ -50,6 +50,24 @@
       "gwyn"
     ];
   };
+  darktable = {
+    id = "darktable";
+    path = "98_applications/darktable";
+    devices = [
+      "capricorn"
+      "gwyn"
+    ];
+    ignorePatterns = [
+      # The lock files hold the PID of the running darktable.
+      "*.lock"
+      # darktable writes each snapshot to a -tmp- file and then renames it.
+      "*.db-tmp-*"
+      # Must match home.file in modules/programs/darktable/default.nix.
+      "/darktablerc"
+      "/luarc"
+      "/color/out/SaalDigital_PhotoPrints_matte.icc"
+    ];
+  };
   keepass = {
     id = "drhic-3jmuj";
     path = "98_applications/keepass";

@@ -13,16 +13,22 @@ in
 
   home-manager.users.${config.az-username} =
     { config, ... }:
+    let
+      darktableDirectory = "data/98_applications/darktable";
+    in
     {
+      # home-manager cannot place files inside this link, so they target darktableDirectory.
+      xdg.configFile."darktable".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${darktableDirectory}";
       # darktable rewrites darktablerc on exit. It writes through the symlink.
-      home.file.".config/darktable/darktablerc".source =
+      home.file."${darktableDirectory}/darktablerc".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.nixos/modules/programs/darktable/config/darktablerc";
       # darktable lists soft proof profiles only from color/out.
-      home.file.".config/darktable/color/out/SaalDigital_PhotoPrints_matte.icc".source =
+      home.file."${darktableDirectory}/color/out/SaalDigital_PhotoPrints_matte.icc".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/data/98_applications/photo_profiles/saal_digital_icc/SaalDigital_PhotoPrints_matte.icc";
       # darktable runs luarc on every start.
       # Import only the original folders, so the exports stay out of the library.
-      home.file.".config/darktable/luarc".text = ''
+      home.file."${darktableDirectory}/luarc".text = ''
         local dt = require "darktable"
         local workbench = os.getenv("HOME") .. "/data/20_pictures/0_workbench"
         local fd_command = "${pkgs.fd}/bin/fd --type directory --exact-depth 2"

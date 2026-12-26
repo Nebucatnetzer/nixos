@@ -37,5 +37,6 @@ in
     path = folderPath name folder;
     type = folder.type or "sendreceive";
     devices = lib.remove hostname folder.devices;
+    ignorePatterns = folder.ignorePatterns or null;
   }) hostFolders;
 }

@@ -239,11 +239,9 @@ This keeps read and star changes after a crash or a power loss."
   :config
   (require 'elfeed-protocol)
   (setopt elfeed-use-curl t)
-  ;; setq, because the :type of elfeed-protocol-feeds rejects the plist form
-  ;; that the package documents, and setopt then warns.
-  (setq elfeed-protocol-feeds `((,(concat "fever+" az-elfeed-fever-host-url)
-                                 :api-url ,az-elfeed-fever-api-url
-                                 :use-authinfo t)))
+  (setq elfeed-feeds `((,(concat "fever+" az-elfeed-fever-host-url)
+                        :api-url ,az-elfeed-fever-api-url
+                        :use-authinfo t)))
   ;; Store read and star changes until `az-elfeed-sync', so they work offline.
   (setq elfeed-protocol-lazy-sync t)
   (add-hook 'elfeed-tag-hook #'az-elfeed--save-db-soon)

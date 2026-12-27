@@ -28,6 +28,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # This repo holds the agenix files. It must never get a push mirror.
+    secrets = {
+      url = "git+ssh://git@git.zweili.org/Nebucatnetzer/nixos-age-keys.git";
+      flake = false;
+    };
   };
 
   outputs =

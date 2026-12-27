@@ -28,6 +28,7 @@
       "actual-andreas.zweili.org"
       "actual-benjamin.zweili.org"
       "actual-eleonore.zweili.org"
+      "auth.zweili.org"
       "git.zweili.org"
       "rss.zweili.org"
       "search.zweili.org"

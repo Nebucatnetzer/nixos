@@ -21,6 +21,7 @@ let
     { fqdn = "actual-andreas.zweili.org"; }
     { fqdn = "actual-benjamin.zweili.org"; }
     { fqdn = "actual-eleonore.zweili.org"; }
+    { fqdn = "auth.zweili.org"; }
     { fqdn = "search.zweili.org"; }
     { fqdn = "searxng.zweili.org"; }
     { fqdn = "git.zweili.org"; }
@@ -97,6 +98,7 @@ in
     (resticClientModule {
       paths = [
         actualBudgetData
+        "/var/lib/authelia-main"
         gitRepoRoot
         config.services.freshrss.dataDir
         config.services.librenms.dataDir

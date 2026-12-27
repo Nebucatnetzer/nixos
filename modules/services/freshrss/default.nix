@@ -4,11 +4,16 @@
   ...
 }:
 let
+  autheliaNginx = import "${inputs.self}/modules/services/authelia/nginx.nix";
   botBlockRegex = import "${inputs.self}/lib/nginx-bot-block.nix";
   denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
   mariadbTuning = import ./mariadb-tuning.nix;
 in
 {
+  imports = [
+    "${inputs.self}/modules/services/authelia"
+  ];
+
   age.secrets.freshrss_db_pass = {
     file = "${inputs.self}/scrts/freshrss_db_pass.age";
     mode = "600";
@@ -36,6 +41,17 @@ in
     proc .php-fpm-wrappe
   '';
   services = {
+    authelia.instances.${autheliaNginx.instance}.settings.access_control.rules = [
+      {
+        domain = "rss.zweili.org";
+        policy = "two_factor";
+        subject = [
+          "group:admin"
+          "user:andreas"
+          "user:gecko"
+        ];
+      }
+    ];
     freshrss = {
       enable = true;
       baseUrl = "https://rss.zweili.org";

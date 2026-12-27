@@ -11,6 +11,7 @@
   ...
 }:
 let
+  autheliaNginx = import "${inputs.self}/modules/services/authelia/nginx.nix";
   configFile = (pkgs.formats.json { }).generate "${serviceName}.json" {
     hostname = "127.0.0.1";
     inherit port;
@@ -31,7 +32,18 @@ in
 {
   _file = ./default.nix;
   imports = [
+    "${inputs.self}/modules/services/authelia"
     "${inputs.self}/modules/services/nginx-acme-base"
+  ];
+  services.authelia.instances.${autheliaNginx.instance}.settings.access_control.rules = [
+    {
+      inherit domain;
+      policy = "two_factor";
+      subject = [
+        "group:admin"
+        "user:${name}"
+      ];
+    }
   ];
   # Webserver setup
   services.nginx = {

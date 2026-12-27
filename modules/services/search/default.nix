@@ -5,6 +5,7 @@
   ...
 }:
 let
+  autheliaNginx = import "${inputs.self}/modules/services/authelia/nginx.nix";
   botBlockRegex = import "${inputs.self}/lib/nginx-bot-block.nix";
   denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
   searxngHtpasswd = config.age.secrets.searxngHtpasswd.path;
@@ -12,6 +13,7 @@ let
 in
 {
   imports = [
+    "${inputs.self}/modules/services/authelia"
     inputs.meta-search.nixosModules.default
   ];
   age.secrets.searxngEnv = {
@@ -31,6 +33,19 @@ in
   systemd.services.zweili-search.serviceConfig = denyPrivateNetworks;
   systemd.services.zweili-search-setup.serviceConfig = denyPrivateNetworks;
   services = {
+    authelia.instances.${autheliaNginx.instance}.settings.access_control.rules = [
+      {
+        domain = [
+          "search.zweili.org"
+          "searxng.zweili.org"
+        ];
+        policy = "two_factor";
+        subject = [
+          "group:admin"
+          "user:andreas"
+        ];
+      }
+    ];
     zweili-search = {
       enable = true;
       domain = "search.zweili.org";

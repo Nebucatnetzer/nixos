@@ -188,7 +188,24 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixpkgs-zotero": "nixpkgs-zotero",
-        "plasma-manager": "plasma-manager"
+        "plasma-manager": "plasma-manager",
+        "secrets": "secrets"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798454236,
+        "narHash": "sha256-Sh9WqW+tkheUKN3p8z2tQyMdtTZbAw8ep6hlYdRO5/s=",
+        "ref": "refs/heads/master",
+        "rev": "017d39ab08e54b555e6dd1673a10e9237adca99f",
+        "revCount": 4,
+        "type": "git",
+        "url": "ssh://git@git.zweili.org/Nebucatnetzer/nixos-age-keys.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.zweili.org/Nebucatnetzer/nixos-age-keys.git"
       }
     }
   },

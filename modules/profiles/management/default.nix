@@ -25,7 +25,11 @@ in
 
   documentation.nixos.includeAllModules = true;
 
-  age.identityPaths = [ "/home/${config.az-username}/.ssh/id_rsa" ];
+  # id_rsa decrypts the old scrts/ files until all of them have moved to inputs.secrets.
+  age.identityPaths = [
+    "/var/lib/age/identity.txt"
+    "/home/${config.az-username}/.ssh/id_rsa"
+  ];
 
   age.secrets.resticKey = {
     file = "${inputs.self}/scrts/restic.key.age";

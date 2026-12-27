@@ -107,6 +107,8 @@
     };
     pushMirrors = [ "git@github.com:Nebucatnetzer/nixos.git" ];
   };
+  # This repo holds the agenix files. It must never get pushMirrors.
+  "Nebucatnetzer/nixos-age-keys" = { };
   "Nebucatnetzer/notes" = { };
   "Nebucatnetzer/org-posts" = {
     pushMirrors = [ "git@github.com:Nebucatnetzer/org-posts.git" ];

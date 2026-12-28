@@ -37,6 +37,11 @@ in
     };
     settings = {
       server.address = "tcp://127.0.0.1:${toString autheliaNginx.port}/";
+      # Only the session cookie counts. A failed Authorization header ends the check before it.
+      server.endpoints.authz.auth-request = {
+        implementation = "AuthRequest";
+        authn_strategies = [ { name = "CookieSession"; } ];
+      };
       log.level = "info";
       totp.issuer = "zweili.org";
       authentication_backend = {

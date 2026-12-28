@@ -78,7 +78,9 @@ in
     "usb_storage"
     "xhci_pci"
   ];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # ipu6-drivers does not build on 7.4: https://github.com/intel/ipu6-drivers/issues/478
+  boot.kernelPackages = pkgs.linuxPackages_7_3;
   boot.initrd.kernelModules = [
     "i915" # graphics driver (xe was unstable: VCS media engine job timeouts under HW video decode)
     "dm-snapshot"

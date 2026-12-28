@@ -8,6 +8,7 @@ let
   denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
   domain = "auth.zweili.org";
   instance = config.services.authelia.instances.${autheliaNginx.instance};
+  smtpPasswordCredential = "smtpPassword";
   stateDirectory = "/var/lib/authelia-${autheliaNginx.instance}";
 in
 {
@@ -28,6 +29,7 @@ in
 
   services.authelia.instances.${autheliaNginx.instance} = {
     enable = true;
+    environmentVariables.AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE = "%d/${smtpPasswordCredential}";
     secrets = {
       jwtSecretFile = config.age.secrets.autheliaJwtSecret.path;
       sessionSecretFile = config.age.secrets.autheliaSessionSecret.path;
@@ -55,15 +57,21 @@ in
         ];
       };
       storage.local.path = "${stateDirectory}/db.sqlite3";
-      # Device registration writes its one-time code to this file.
-      notifier.filesystem.filename = "${stateDirectory}/notification.txt";
+      notifier.smtp = {
+        address = "submissions://mail.infomaniak.com";
+        username = "admin@zweili.ch";
+        sender = "Authelia <admin@zweili.ch>";
+      };
     };
   };
 
   systemd.services."authelia-${autheliaNginx.instance}" = {
     # Authelia reads the users file only at start.
     restartTriggers = [ config.age.secrets.autheliaUsers.file ];
-    serviceConfig = denyPrivateNetworks;
+    serviceConfig = denyPrivateNetworks // {
+      # The module passes only its own secrets as credentials.
+      LoadCredential = [ "${smtpPasswordCredential}:${config.age.secrets.mailPassword.path}" ];
+    };
   };
 
   services.nginx.virtualHosts.${domain} = {

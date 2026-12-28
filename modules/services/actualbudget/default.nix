@@ -51,14 +51,17 @@ in
     recommendedOptimisation = true;
     recommendedTlsSettings = true;
     recommendedProxySettings = true;
-    virtualHosts."${domain}" = {
-      enableACME = true;
-      forceSSL = true;
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:${builtins.toString port}";
-        proxyWebsockets = true; # needed if you need to use WebSocket
-      };
-    };
+    virtualHosts."${domain}" = lib.mkMerge [
+      autheliaNginx.protectVirtualHost
+      {
+        enableACME = true;
+        forceSSL = true;
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:${builtins.toString port}";
+          proxyWebsockets = true; # needed if you need to use WebSocket
+        };
+      }
+    ];
   };
 
   # nixpkgs services.actual supports only one instance, so this copies its unit.

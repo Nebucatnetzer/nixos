@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   ...
 }:
 let
@@ -121,15 +122,18 @@ in
       '';
       recommendedOptimisation = true;
       recommendedTlsSettings = true;
-      virtualHosts."rss.zweili.org" = {
-        enableACME = true;
-        forceSSL = true;
-        extraConfig = ''
-          if ($http_user_agent ~* "${botBlockRegex}") { return 403; }
-          limit_req zone=freshrss_login burst=5 nodelay;
-          limit_req_status 429;
-        '';
-      };
+      virtualHosts."rss.zweili.org" = lib.mkMerge [
+        autheliaNginx.protectVirtualHost
+        {
+          enableACME = true;
+          forceSSL = true;
+          extraConfig = ''
+            if ($http_user_agent ~* "${botBlockRegex}") { return 403; }
+            limit_req zone=freshrss_login burst=5 nodelay;
+            limit_req_status 429;
+          '';
+        }
+      ];
     };
   };
 }

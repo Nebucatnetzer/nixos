@@ -44,7 +44,6 @@ in
   "personal_email.key.age".publicKeys = defaultKeys;
   "restic.key.age".publicKeys = all;
   "searxng_env.age".publicKeys = defaultKeys;
-  "searxng_htpasswd.age".publicKeys = defaultKeys;
   "telegram_notify_env.age".publicKeys = all;
   "zweili_search_env.age".publicKeys = defaultKeys;
 }

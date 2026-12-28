@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   unstable-pkgs,
   ...
 }:
@@ -8,7 +9,6 @@ let
   autheliaNginx = import "${inputs.self}/modules/services/authelia/nginx.nix";
   botBlockRegex = import "${inputs.self}/lib/nginx-bot-block.nix";
   denyPrivateNetworks = import "${inputs.self}/lib/deny-private-networks.nix";
-  searxngHtpasswd = config.age.secrets.searxngHtpasswd.path;
   searxngEnv = config.age.secrets.searxngEnv.path;
 in
 {
@@ -21,12 +21,6 @@ in
     mode = "640";
     owner = "root";
     group = config.systemd.services.searx.serviceConfig.Group;
-  };
-  age.secrets.searxngHtpasswd = {
-    file = "${inputs.self}/scrts/searxng_htpasswd.age";
-    mode = "640";
-    owner = "root";
-    inherit (config.services.nginx) group;
   };
   age.secrets.zweiliSearchEnv.file = "${inputs.self}/scrts/zweili_search_env.age";
   systemd.services.searx.serviceConfig = denyPrivateNetworks;
@@ -54,36 +48,41 @@ in
     nginx = {
       enable = true;
       virtualHosts = {
-        "search.zweili.org" = {
-          enableACME = true;
-          forceSSL = true;
-          locations."/" = {
-            proxyPass = "http://127.0.0.1:8000";
-            proxyWebsockets = true; # needed if you need to use WebSocket
-          };
-          extraConfig = ''
-            if ($http_user_agent ~* "${botBlockRegex}") { return 403; }
-          '';
-        };
-        "searxng.zweili.org" = {
-          enableACME = true;
-          forceSSL = true;
-          basicAuthFile = searxngHtpasswd;
-          locations."/" = {
-            proxyPass = "http://127.0.0.1:${toString config.services.searx.settings.server.port}";
-            proxyWebsockets = true; # needed if you need to use WebSocket
-          };
-          # Browsers fetch this without credentials when they add the search engine.
-          locations."= /opensearch.xml" = {
-            proxyPass = "http://127.0.0.1:${toString config.services.searx.settings.server.port}";
+        "search.zweili.org" = lib.mkMerge [
+          autheliaNginx.protectVirtualHost
+          {
+            enableACME = true;
+            forceSSL = true;
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:8000";
+              proxyWebsockets = true; # needed if you need to use WebSocket
+            };
             extraConfig = ''
-              auth_basic off;
+              if ($http_user_agent ~* "${botBlockRegex}") { return 403; }
             '';
-          };
-          extraConfig = ''
-            if ($http_user_agent ~* "${botBlockRegex}") { return 403; }
-          '';
-        };
+          }
+        ];
+        "searxng.zweili.org" = lib.mkMerge [
+          autheliaNginx.protectVirtualHost
+          {
+            enableACME = true;
+            forceSSL = true;
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:${toString config.services.searx.settings.server.port}";
+              proxyWebsockets = true; # needed if you need to use WebSocket
+            };
+            # Browsers fetch this without credentials when they add the search engine.
+            locations."= /opensearch.xml" = {
+              proxyPass = "http://127.0.0.1:${toString config.services.searx.settings.server.port}";
+              extraConfig = ''
+                auth_request off;
+              '';
+            };
+            extraConfig = ''
+              if ($http_user_agent ~* "${botBlockRegex}") { return 403; }
+            '';
+          }
+        ];
       };
     };
     searx = {

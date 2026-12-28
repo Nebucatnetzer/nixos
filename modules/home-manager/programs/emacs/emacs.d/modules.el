@@ -35,7 +35,6 @@
 (load-file (az-modules-path "az_manuals.el"))
 (load-file (az-modules-path "az_mu4e.el"))
 (load-file (az-modules-path "az_perspective.el"))
-(load-file (az-modules-path "az_treemacs.el"))
 (load-file (az-modules-path "az_ghostel.el"))
 (load-file (az-modules-path "az_vundo.el"))
 (load-file (az-modules-path "az_yasnippet.el"))

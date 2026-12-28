@@ -23,7 +23,14 @@ let
   '';
 
   emacsPkgSet = (emacsPackagesFor emacs-nox).overrideScope (
-    import (emacsDir + "/package-overrides.nix") { inherit pkgs; }
+    lib.composeExtensions (import (emacsDir + "/package-overrides.nix") { inherit pkgs; }) (
+      # Skip ahead-of-time native compilation; Emacs JIT-compiles the packages at runtime.
+      _: _: {
+        emacs = emacs-nox // {
+          withNativeCompilation = false;
+        };
+      }
+    )
   );
 
   emacsWithPkgs = emacsPkgSet.emacsWithPackages (
@@ -48,6 +55,7 @@ writeShellApplication {
   ++ import (emacsDir + "/runtime-tools.nix") {
     inherit pkgs unstable-pkgs lib;
     includeLanguageTools = false;
+    includeOrgExport = false;
   };
   meta = {
     description = "Andreas's terminal Emacs setup, bundled for portable nix run";

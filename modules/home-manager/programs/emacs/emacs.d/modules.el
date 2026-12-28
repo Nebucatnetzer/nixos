@@ -32,7 +32,6 @@
 (load-file (az-modules-path "az_programming.el"))
 
 ;; various third party
-(load-file (az-modules-path "az_elfeed.el"))
 (load-file (az-modules-path "az_manuals.el"))
 (load-file (az-modules-path "az_mu4e.el"))
 (load-file (az-modules-path "az_perspective.el"))

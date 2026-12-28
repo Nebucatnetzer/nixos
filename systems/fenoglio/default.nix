@@ -5,7 +5,6 @@
 }:
 let
   btrfsAuxModule = import "${inputs.self}/modules/hardware/btrfs/aux.nix";
-  btrfsLayout = import "${inputs.self}/modules/hardware/btrfs/layout.nix";
   hostname = config.networking.hostName;
   nixBuilderModule = import "${inputs.self}/modules/services/nix-remote-builder";
   resticClientModule = import "${inputs.self}/modules/services/restic-client";
@@ -14,13 +13,12 @@ let
 in
 {
   imports = [
-    "${inputs.self}/modules/hardware/common-x86"
+    ./hardware.nix
     "${inputs.self}/modules/profiles/management"
     "${inputs.self}/modules/profiles/server"
     "${inputs.self}/modules/services/initrd-ssh"
     "${inputs.self}/modules/services/zram-swap"
     (btrfsAuxModule { })
-    (btrfsLayout { })
     (nixBuilderModule { role = "server"; })
     # Before the 03:00 prune on gwyn.
     (resticClientModule { resticSchedule = "*-*-* 01:25:00"; })
@@ -41,12 +39,6 @@ in
   age.secrets.wireguardPrivateKey.file = "${inputs.self}/scrts/fenoglio_wg.key.age";
 
   boot.initrd.availableKernelModules = [
-    "xhci_pci"
-    "ahci"
-    "nvme"
-    "usb_storage"
-    "sd_mod"
-    "rtsx_pci_sdmmc"
     "e1000e" # onboard NIC, needed for initrd remote-unlock — CONFIRM with `ethtool -i eno2`
   ];
 
@@ -56,11 +48,6 @@ in
       config.az-hosts."${hostname}".physicalIp
     }::${config.az-hosts.loki.physicalIp}:255.255.255.0:${hostname}:eno2"
   ];
-
-  boot.initrd.luks.devices."mainLuks" = {
-    allowDiscards = true;
-    device = "/dev/disk/by-uuid/d3219e7e-680a-4657-aeca-0e2619575140";
-  };
 
   networking = {
     useDHCP = false;
@@ -76,9 +63,6 @@ in
 
   services = {
     logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
-    smartd.devices = [
-      { device = "/dev/nvme0n1"; }
-    ];
   };
 
 }

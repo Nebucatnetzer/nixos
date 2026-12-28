@@ -13,7 +13,6 @@ let
   archivePath = "/mnt/archive-disk";
   archiveShareServer = import "${inputs.self}/modules/services/archive-share/server.nix";
   btrfsAuxModule = import "${inputs.self}/modules/hardware/btrfs/aux.nix";
-  btrfsLayout = import "${inputs.self}/modules/hardware/btrfs/layout.nix";
   commonBtrfsOptions = import "${inputs.self}/modules/hardware/btrfs/common_options.nix";
   domains = [
     { fqdn = "${config.services.freshrss.virtualHost}"; }
@@ -46,8 +45,7 @@ let
 in
 {
   imports = [
-    inputs.nixos-hardware.nixosModules.dell-precision-5530
-    "${inputs.self}/modules/hardware/common-x86"
+    ./hardware.nix
     "${inputs.self}/modules/profiles/management"
     "${inputs.self}/modules/services/blog"
     "${inputs.self}/modules/services/ddclient"
@@ -86,7 +84,6 @@ in
         archivePath
       ];
     })
-    (btrfsLayout { })
     (nixBuilderModule {
       role = "client";
       offloadByDefault = true;
@@ -140,41 +137,24 @@ in
     mode = "400";
   };
   age.secrets.wireguardPrivateKey.file = "${inputs.self}/scrts/gwyn_wg.key.age";
+  # The USB ethernet dongle must work in initrd for the SSH unlock.
   boot.initrd.availableKernelModules = [
-    "aesni_intel"
-    "ahci"
     "cdc_ether"
-    "cryptd"
-    "nvme"
-    "rtsx_pci_sdmmc"
     "r8152"
     "r8153_ecm"
-    "sd_mod"
-    "sr_mod"
-    "usbhid"
-    "usb_storage"
-    "xhci_pci"
   ];
-
   boot.initrd.kernelModules = [
     "cdc_ether"
-    "dm-snapshot"
     "r8152"
     "r8153_ecm"
     "xhci_pci"
   ];
-  boot.extraModulePackages = [ ];
   boot.kernelParams = [
     "rootdelay=10"
     "ip=${
       config.az-hosts."${hostname}".physicalIp
     }::${config.az-hosts.loki.physicalIp}:255.255.255.0:${hostname}:enp58s0u1" # required for ssh at initrd
   ];
-
-  boot.initrd.luks.devices."mainLuks" = {
-    allowDiscards = true;
-    device = "/dev/nvme0n1p2";
-  };
 
   # Stage 2, not initrd: the root disk is unlocked interactively over initrd ssh, and a
   # second prompt there would also mean a missing USB disk stalls the boot of a headless
@@ -235,17 +215,8 @@ in
     ];
   };
 
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-
   services = {
     logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
     mysql.package = pkgs.mariadb_114;
-    smartd.devices = [
-      { device = "/dev/nvme0n1"; }
-    ];
-    # Disable the integrated webcam
-    udev.extraRules = ''
-      ACTION=="add", ATTR{idVendor}=="0c45", ATTR{idProduct}=="671d", RUN="${pkgs.bash}/bin/sh -c 'echo 1 >/sys/\$devpath/remove'"
-    '';
   };
 }

@@ -98,10 +98,10 @@ TreeView Font=Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 Update Type=0
 
 [AlbumFolderView Sidebar]
-CurrentIndex=9914
-Expansion=0,9704,8229,8236,8237,8238,8239,8240,8242,8243,8244,8245,8247,8248,8249,8250,8251,8252,8253,8255,8256,8257,8259,9328,9329,9330,9331,9332,9335,9363,8212,9484,8216,8219,8223,9601,9703,9914
+CurrentIndex=9915
+Expansion=0,9704,9707,9709,9711,9713,9715,9721,9723,9725,9727,9728,9729,9731,9733,9736,9738,9740,9742,9744,9746,9748,9750,9752,9754,9756,9758,9760,9762,9764,9766,9771,9773,9776,9778,9780,9782,9784,9786,9788,9790,9792,9794,9796,9798,9800,9802,9804,9806,9808,9810,9812,9814,9816,9818,9820,9822,9824,9826,9828,9830,9832,9834,9836,9838,9840,9842,9844,9846,9848,9850,9852,9854,9856,9858,9860,9862,9864,9866,9868,9870,9872,9874,9877,9878,9880,9882,9884,9886,9888,9891,9892,9893,9924,9894,9895,9897,9899,9901,9903,9905,9907,9915,8229,8236,8237,8238,8239,8240,8242,8243,8244,8245,8247,8248,8249,8250,8251,8252,8253,8255,8256,8257,8259,9328,9329,9330,9331,9332,9335,9363,8212,9484,8216,8219,8223,9601,9703,9914,9921
 RestoreChecked=false
-Selection=9914
+Selection=9915
 SortColumn=0
 SortOrder=0
 
@@ -136,7 +136,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=733,4
+TagComboBox-Selection=747,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=true
@@ -1017,7 +1017,7 @@ tagPaths=1
 
 [Database Settings]
 Database Connectoptions=
-Database Encrypted Password=AwJ2dnY=
+Database Encrypted Password=AwJDQ0M=
 Database Hostname=
 Database Name=/home/andreas/data/98_applications/digikam/
 Database Name Face=/home/andreas/data/98_applications/digikam/
@@ -1249,7 +1249,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=733,4
+TagComboBox-Selection=747,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 Use Full CPU=false
@@ -1285,10 +1285,10 @@ Last search album tag relation=0
 Last search results restriction=0
 Lower bound for minimum similarity=40
 TagComboBox-Checked=
-TagComboBox-CurrentIndex=733
+TagComboBox-CurrentIndex=747
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=733
+TagComboBox-Selection=747
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=false
@@ -1432,7 +1432,7 @@ TagComboBox-Checked=
 TagComboBox-CurrentIndex=4
 TagComboBox-Expansion=
 TagComboBox-RestoreChecked=true
-TagComboBox-Selection=733,4
+TagComboBox-Selection=747,4
 TagComboBox-SortColumn=0
 TagComboBox-SortOrder=0
 UseWholeAlbumsEntry=false
@@ -1881,9 +1881,9 @@ Version Properties Tab=versions
 Version Properties View Mode=2
 
 [MainWindow]
-InitialAlbumID=9914
+InitialAlbumID=9915
 SplitterState=AAAA/wAAAAEAAAADAAABbQAABEoAAAF9Af////8AAAAAAQE=
-ThumbbarState=AAAA/wAAAAD9AAAAAQAAAAIAAARKAAAAifwBAAAAAfsAAAAmAG0AYQBpAG4AdwBpAG4AZABvAHcAXwB0AGgAdQBtAGIAYgBhAHIIAAAAAAAABEoAAABpAP///wAABEoAAANlAAAABAAAAAQAAAAIAAAACPwAAAAA
+ThumbbarState=AAAA/wAAAAD9AAAAAQAAAAIAAARKAAAAifwBAAAAAfsAAAAmAG0AYQBpAG4AdwBpAG4AZABvAHcAXwB0AGgAdQBtAGIAYgBhAHIIAAAAAAAABEoAAABpAP///wAABEoAAAPvAAAABAAAAAQAAAAIAAAACPwAAAAA
 
 [MaintenanceDlg Settings]
 2 screens: Height=2088

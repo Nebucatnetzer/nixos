@@ -42,6 +42,7 @@ let
   rssBridgeModule = import "${inputs.self}/modules/services/rss-bridge";
   syncthingModule = import "${inputs.self}/modules/services/syncthing";
   wireguardHub = import "${inputs.self}/modules/services/wireguard/hub.nix";
+  yacyModule = import "${inputs.self}/modules/services/yacy";
 in
 {
   imports = [
@@ -130,6 +131,7 @@ in
       IP = config.az-hosts."${hostname}".wgIp;
       privateKeyFile = config.age.secrets.wireguardPrivateKey.path;
     })
+    (yacyModule { domain = "yacy.vpn.zweili.org"; })
   ];
 
   age.secrets.archiveLuksKey = {

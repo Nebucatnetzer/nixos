@@ -107,6 +107,16 @@ in
         use_default_settings = true;
         engines = [
           {
+            name = "yacy";
+            engine = "yacy";
+            shortcut = "ya";
+            # The port must match modules/services/yacy.
+            base_url = "http://127.0.0.1:8090";
+            enable_http = true;
+            search_mode = "local";
+            disabled = false;
+          }
+          {
             name = "yandex";
             engine = "yandex";
             categories = "general";

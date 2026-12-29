@@ -100,6 +100,7 @@ rec {
     inherit mediaPaths;
   };
   win32yank = pkgs.callPackage ./win32yank { inherit (pkgs) pkgsCross; };
+  yacy = pkgs.callPackage ./yacy { };
   zotero-mcp = pkgs.callPackage ./zotero-mcp { };
   container-updates = pkgs.callPackage ./container-updates { };
   dry-build-all = pkgs.callPackage ./dry-build-all { };

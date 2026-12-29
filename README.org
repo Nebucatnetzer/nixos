@@ -49,6 +49,18 @@ powerprofilesctl get
 top -b -n 1 -o %CPU | head -15
 #+end_src
 
+* Unban an IP on gwyn
+
+fail2ban drops banned IPs silently. The jail =sshd-wrong-user= bans for
+one month, on all ports, WireGuard included, so unban from the LAN. The
+first command lists the jails that ban the IP. The second removes it
+from all jails and from the database.
+
+#+begin_src bash
+sudo fail2ban-client banned 203.0.113.7
+sudo fail2ban-client unban 203.0.113.7
+#+end_src
+
 * Desktop Profile Tools
 
 ** Custom Scripts

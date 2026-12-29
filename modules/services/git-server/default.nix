@@ -127,6 +127,7 @@ in
 {
   _file = ./default.nix;
   imports = [
+    "${inputs.self}/modules/services/fail2ban"
     "${inputs.self}/modules/services/telegram-notifications"
   ];
 
@@ -153,6 +154,30 @@ in
     Match Address *,!10.7.89.0/24,!10.70.89.0/24,!127.0.0.0/8
       AllowUsers git
   '';
+
+  # The Match block lets only git in from outside, so any other user name is an attack.
+  services.fail2ban.jails.sshd-wrong-user = {
+    filter = {
+      INCLUDES.before = "common.conf";
+      Definition = {
+        _daemon = "sshd(?:-session)?";
+        # Continuation lines of an INI value must be indented.
+        failregex = lib.concatStringsSep "\n  " [
+          ''^%(__prefix_line)sInvalid user .* from <ADDR> port \d+$''
+          "^%(__prefix_line)sUser .* from <ADDR> not allowed because not listed in AllowUsers$"
+        ];
+        journalmatch = "_SYSTEMD_UNIT=sshd.service + _COMM=sshd + _COMM=sshd-session";
+      };
+    };
+    settings = {
+      maxretry = 1;
+      bantime = "1month";
+      # The default increment caps every ban at bantime.maxtime (1w).
+      "bantime.increment" = false;
+      banaction = "%(banaction_allports)s";
+      protocol = "all";
+    };
+  };
 
   systemd.paths = hookPaths;
   systemd.services = hookServices // {

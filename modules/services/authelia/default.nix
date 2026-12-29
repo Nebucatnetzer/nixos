@@ -13,6 +13,7 @@ let
 in
 {
   imports = [
+    "${inputs.self}/modules/services/fail2ban"
     "${inputs.self}/modules/services/nginx-acme-base"
   ];
 
@@ -79,9 +80,33 @@ in
     };
   };
 
+  services.fail2ban.jails.authelia = {
+    filter.Definition = {
+      # The JSON keys are sorted. remote_ip comes right before the last key, time.
+      failregex = ''"level":"error",.*"msg":"Unsuccessful \S+ authentication attempt by user .*","remote_ip":"<ADDR>","time":"[^"]*"}$'';
+      journalmatch = "_SYSTEMD_UNIT=authelia-${autheliaNginx.instance}.service";
+    };
+    settings = {
+      port = "http,https";
+      maxretry = 5;
+    };
+  };
+
   services.nginx.virtualHosts.${domain} = {
     enableACME = true;
     forceSSL = true;
-    locations."/".proxyPass = "http://127.0.0.1:${toString autheliaNginx.port}";
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:${toString autheliaNginx.port}";
+      # Authelia uses the first X-Forwarded-For entry, so the client must not add one.
+      recommendedProxySettings = false;
+      extraConfig = ''
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Server $hostname;
+      '';
+    };
   };
 }

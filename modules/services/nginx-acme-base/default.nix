@@ -1,4 +1,9 @@
-_: {
+{ inputs, ... }:
+{
+  imports = [
+    "${inputs.self}/modules/services/fail2ban"
+  ];
+
   security.acme = {
     acceptTerms = true;
     defaults = {
@@ -34,7 +39,8 @@ _: {
       proxy_cookie_path / "/; secure; HttpOnly; SameSite=strict";
 
       # Send the access log to journald. Errors go to stderr already (services.nginx.logError).
-      access_log syslog:server=unix:/dev/log,tag=nginx_access;
+      # The hostname comes before the tag, so journald sets no SYSLOG_IDENTIFIER without nohostname.
+      access_log syslog:server=unix:/dev/log,tag=nginx_access,nohostname;
     '';
     recommendedOptimisation = true;
     recommendedTlsSettings = true;
@@ -46,4 +52,23 @@ _: {
     };
   };
   services.logrotate.settings.nginx.enable = false;
+
+  # Counts every request per client IP.
+  services.fail2ban.jails.nginx-flood = {
+    filter = {
+      INCLUDES.before = "common.conf";
+      Definition = {
+        _daemon = "nginx_access";
+        failregex = ''^%(__prefix_line)s<ADDR> - \S+ \['';
+        journalmatch = "SYSLOG_IDENTIFIER=nginx_access";
+      };
+    };
+    settings = {
+      port = "http,https";
+      maxretry = 1000;
+      findtime = "5m";
+      # fail2ban keeps maxmatches log lines per IP in memory and in the database.
+      maxmatches = 1;
+    };
+  };
 }

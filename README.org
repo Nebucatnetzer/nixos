@@ -61,6 +61,24 @@ sudo fail2ban-client banned 203.0.113.7
 sudo fail2ban-client unban 203.0.113.7
 #+end_src
 
+* Allow a USB device on capricorn
+
+USBGuard blocks every USB device that is not in
+=systems/capricorn/usbguard-rules.conf=. A desktop notification shows
+the blocked device. List the blocked devices, then allow one by its
+number. The allow lasts until the device is unplugged or the host
+reboots.
+
+#+begin_src bash
+sudo usbguard list-devices --blocked
+sudo usbguard allow-device 12
+#+end_src
+
+To allow a device permanently, copy its line from the list into
+=usbguard-rules.conf=. Remove the leading number, replace =block= with
+=allow= and remove =parent-hash= and =via-port=, so that the device
+works on any port. Then rebuild.
+
 * Desktop Profile Tools
 
 ** Custom Scripts

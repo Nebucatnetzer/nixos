@@ -12,6 +12,7 @@ let
   resticClientModule = import "${inputs.self}/modules/services/restic-client";
   resticColdOffsite = import "${inputs.self}/modules/services/restic-cold-offsite";
   syncthingModule = import "${inputs.self}/modules/services/syncthing";
+  usbguardModule = import "${inputs.self}/modules/services/usbguard";
   wireguardClient = import "${inputs.self}/modules/services/wireguard/client.nix";
 in
 {
@@ -34,6 +35,7 @@ in
       luksUuid = "b4ee4a64-2c54-4bd7-9c00-dce046ab8c30";
     })
     (syncthingModule { dataRoot = "/home/${config.az-username}/data"; })
+    (usbguardModule { rulesFile = ./usbguard-rules.conf; })
     (wireguardClient {
       IP = config.az-hosts."${hostname}".wgIp;
       privateKeyFile = config.age.secrets.wireguardPrivateKey.path;

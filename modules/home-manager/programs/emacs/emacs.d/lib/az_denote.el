@@ -4,10 +4,18 @@
     :doc "Notes commands on C-l C-n.")
   (keymap-set az-map "C-n" az-notes-map)
 
+  (defun az-search-notes ()
+    "Switch to the notes perspective and prompt to open or create a note."
+    (interactive)
+    ;; Load denote first, so that consult-denote replaces its file prompt.
+    (require 'denote)
+    (persp-switch "notes")
+    (call-interactively #'denote-open-or-create))
+
   (defun az-open-notes ()
     "Toggle the notes perspective.
   On notes, go back to the previous perspective. Otherwise switch to
-  notes and create it with a dired buffer in the notes directory."
+  notes and create it with a prompt to open or create a note."
     (interactive)
     (cond
      ((string= (persp-current-name) "notes")
@@ -15,15 +23,24 @@
      ((member "notes" (persp-names))
       (persp-switch "notes"))
      (t
-      ;; denote-directory only exists after denote and its :config load.
-      (require 'denote)
-      (persp-switch "notes")
-      (dired denote-directory))))
+      (az-search-notes))))
+
+  (defun az-ripgrep-notes (directory &optional initial)
+    "Run `consult-ripgrep' in DIRECTORY, without the folders denote excludes.
+  INITIAL is the initial input."
+    ;; The globs must match denote-excluded-directories-regexp.
+    (let ((consult-ripgrep-args (concat consult-ripgrep-args
+                                        " --glob=!20_pictures/"
+                                        " --glob=!98_applications/"
+                                        " --glob=!attachments/")))
+      (consult-ripgrep directory initial)))
 
   (use-package denote
     :bind
     (("<f5>" . az-open-notes)
+     ("S-<f5>" . az-search-notes)
      :map az-notes-map
+     ("C-f" . denote-open-or-create)
      ("C-p" . az-note-from-region)
      ("C-l" . denote-link)
      ("C-n" . denote-subdirectory))
@@ -57,9 +74,19 @@
             denote-dired-directories-include-subdirectories t
             denote-excluded-directories-regexp
             ;; /attachments must match az-notebook-attachments-directory.
+            ;; Keep az-ripgrep-notes in sync with this list.
             "20_pictures\\|98_applications\\|/attachments\\'")
     (setq denote-org-front-matter az-denote-org-front-matter
           denote-yaml-front-matter "---\ntitle: %s\ndate: %s\ntags: %s\nidentifier: %S\n---\n\n"))
+
+  (use-package consult-denote
+    :after denote
+    :bind
+    (:map az-notes-map
+          ("C-s" . consult-denote-grep))
+    :config
+    (setopt consult-denote-grep-command #'az-ripgrep-notes)
+    (consult-denote-mode 1))
 
   (use-package denote-org)
 

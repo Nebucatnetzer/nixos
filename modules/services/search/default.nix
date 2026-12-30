@@ -107,6 +107,13 @@ in
         use_default_settings = true;
         engines = [
           {
+            name = "mojeek";
+            engine = "mojeek";
+            shortcut = "mjk";
+            disabled = false;
+            inactive = false;
+          }
+          {
             name = "yacy";
             engine = "yacy";
             shortcut = "ya";

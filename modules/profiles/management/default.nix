@@ -67,6 +67,7 @@ in
     pkgs.nix-prefetch-scripts
     pkgs.nix-tree
     pkgs.nps
+    pkgs.offpunk
     pkgs.termscp
     pkgs.trippy # network diagnostics
   ];

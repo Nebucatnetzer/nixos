@@ -21,7 +21,7 @@ in
     file = "${inputs.self}/scrts/restic.key.age";
     mode = "440";
     owner = config.az-username;
-    group = if config.users.users ? "restic" then "restic" else config.az-username;
+    group = config.az-username;
   };
 
   environment.systemPackages = [

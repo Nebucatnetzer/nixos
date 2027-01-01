@@ -47,7 +47,6 @@ in
 {
   imports = [
     ./hardware.nix
-    "${inputs.self}/modules/profiles/management"
     "${inputs.self}/modules/services/blog"
     "${inputs.self}/modules/services/ddclient"
     "${inputs.self}/modules/services/git-server/landing-page.nix"

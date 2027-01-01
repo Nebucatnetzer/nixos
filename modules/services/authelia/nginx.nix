@@ -21,6 +21,7 @@ in
     extraConfig = ''
       auth_request /internal/authelia/authz;
       auth_request_set $authelia_redirect $upstream_http_location;
+      auth_request_set $authelia_user $upstream_http_remote_user;
       error_page 401 =302 $authelia_redirect;
     '';
   };

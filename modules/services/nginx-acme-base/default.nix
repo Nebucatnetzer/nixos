@@ -38,9 +38,18 @@
       # This might create errors
       proxy_cookie_path / "/; secure; HttpOnly; SameSite=strict";
 
+      # protectVirtualHost (authelia/nginx.nix) sets authelia_user. Without such a vhost, nginx does not start.
+      map $authelia_user $access_log_user {
+          "" "-";
+          default $authelia_user;
+      }
+      # The combined format, with the Authelia user instead of the HTTP basic auth user.
+      log_format access '$remote_addr - $access_log_user [$time_local] "$request" '
+                        '$status $body_bytes_sent "$http_referer" "$http_user_agent"';
+
       # Send the access log to journald. Errors go to stderr already (services.nginx.logError).
       # The hostname comes before the tag, so journald sets no SYSLOG_IDENTIFIER without nohostname.
-      access_log syslog:server=unix:/dev/log,tag=nginx_access,nohostname;
+      access_log syslog:server=unix:/dev/log,tag=nginx_access,nohostname access;
     '';
     recommendedOptimisation = true;
     recommendedTlsSettings = true;
@@ -53,13 +62,13 @@
   };
   services.logrotate.settings.nginx.enable = false;
 
-  # Counts every request per client IP.
+  # Counts every request per client IP, except requests with an Authelia login.
   services.fail2ban.jails.nginx-flood = {
     filter = {
       INCLUDES.before = "common.conf";
       Definition = {
         _daemon = "nginx_access";
-        failregex = ''^%(__prefix_line)s<ADDR> - \S+ \['';
+        failregex = ''^%(__prefix_line)s<ADDR> - - \['';
         journalmatch = "SYSLOG_IDENTIFIER=nginx_access";
       };
     };

@@ -17,25 +17,12 @@ in
 
   documentation.nixos.includeAllModules = true;
 
-  # id_rsa decrypts the old scrts/ files until all of them have moved to inputs.secrets.
-  age.identityPaths = [
-    "/var/lib/age/identity.txt"
-    "/home/${config.az-username}/.ssh/id_rsa"
-  ];
-
   age.secrets.resticKey = {
     file = "${inputs.self}/scrts/restic.key.age";
     mode = "440";
     owner = config.az-username;
     group = if config.users.users ? "restic" then "restic" else config.az-username;
   };
-
-  # taken from here: https://github.com/NixOS/nixpkgs/blob/nixos-22.11/nixos/modules/hardware/video/hidpi.nix
-  # {
-  # Needed when typing in passwords for full disk encryption
-  console.earlySetup = true;
-  boot.loader.systemd-boot.consoleMode = "1";
-  # }
 
   environment.systemPackages = [
     # what I consider to be system packages

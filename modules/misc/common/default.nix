@@ -89,7 +89,16 @@ in
       LC_MEASUREMENT = "en_IE.UTF-8";
     };
   };
+  # identity.txt decrypts inputs.secrets, the host key decrypts scrts/.
+  age.identityPaths = [
+    "/var/lib/age/identity.txt"
+    "/etc/ssh/ssh_host_ed25519_key"
+  ];
+
+  # earlySetup and consoleMode are for typing the LUKS passphrase on the local screen.
+  boot.loader.systemd-boot.consoleMode = "1";
   console = {
+    earlySetup = true;
     font = "Lat2-Terminus16";
     keyMap = "us";
   };

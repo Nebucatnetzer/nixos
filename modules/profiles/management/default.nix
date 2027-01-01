@@ -13,14 +13,6 @@ in
     "${inputs.self}/modules/programs/nix-direnv"
     "${inputs.self}/modules/programs/restic-management"
     "${inputs.self}/modules/programs/scripts"
-    # Alongside restic-management deliberately: a host with the restore helpers but no
-    # Storage Box access would have a half-useful profile, so they arrive together.
-    (import "${inputs.self}/modules/services/storage-box" {
-      host = "u662087.your-storagebox.de";
-      hostPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIICf9svRenC/PLKIL9nk6K/pxQgoiFC41wTNvoIncOxs";
-      path = "backups/restic";
-      user = "u662087";
-    })
   ];
 
   documentation.nixos.includeAllModules = true;

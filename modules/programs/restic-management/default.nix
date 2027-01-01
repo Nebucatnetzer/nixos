@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -23,8 +24,6 @@ let
       --password-file ${password_file} \
       mount /tmp/restic'';
 
-  # No guard on az-storage-box: profiles/management imports the Storage Box module
-  # alongside this one, so every host with these helpers can reach the box.
   # The transport is append-only, which is enough for list, mount and restore.
   offsiteRepository = config.az-storage-box.repository;
   offsiteRestic = lib.concatStringsSep " " (
@@ -47,6 +46,7 @@ let
   '';
 in
 {
+  imports = [ "${inputs.self}/modules/services/storage-box/hetzner.nix" ];
   environment.shellAliases = {
     restic-list = ''
       ${pkgs.restic}/bin/restic \

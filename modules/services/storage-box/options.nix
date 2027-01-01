@@ -6,8 +6,8 @@
       default = { };
       description = ''
         restic settings for the Hetzner Storage Box: repository, extraResticArgs and
-        pruneResticArgs. Set by modules/services/storage-box, which profiles/management
-        imports, so it is populated on every host that has the restic helpers.
+        pruneResticArgs. Set by modules/services/storage-box/hetzner.nix. Every module
+        that reads this option imports that file.
       '';
     };
   };

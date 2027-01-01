@@ -168,8 +168,10 @@ let
 in
 {
   imports = [
+    "${inputs.self}/modules/services/storage-box/hetzner.nix"
     telegramNotifications
   ];
+  age.secrets.resticKey.owner = "restic";
   environment.systemPackages = [
     pkgs.restic
     resticLocal
